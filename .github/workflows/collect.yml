@@ -3,7 +3,7 @@
 name: collect-and-deploy
 on:
   schedule:
-    - cron: '0 21 * * *' # 매일 06:00 (한국 시간). 하루 1회, 요청 약 20번
+    - cron: '0 21 * * *' # 매일 06:00 (한국 시간). 하루 1회. 기관마다 robots.txt 확인, 같은 기관 요청 사이 2초
   workflow_dispatch:
   push:
     branches: [main]

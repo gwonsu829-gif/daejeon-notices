@@ -10,7 +10,7 @@ Node 24와 Python 3.12에서 검증했습니다. 첨부를 분석할 Python 경�
 ```
 python -m pip install -r requirements.txt
 node --env-file-if-exists=.env serve.mjs         # http://127.0.0.1:8864/
-node --test test.mjs                             # 별도 터미널에서 실행
+node --test test.mjs map-test.mjs                # 시험 31개
 node --env-file-if-exists=.env collect.mjs       # 선택 사항. 정적 배포용 일괄 수집
 ```
 

@@ -750,6 +750,11 @@
     "kept": "portal-843",
     "removed": "source-d23815eb0126a4",
     "conflict": false
+   },
+   {
+    "kept": "biz-2026-0165",
+    "removed": "biz-2026-0117",
+    "conflict": false
    }
   ]
  },
@@ -868,7 +873,16 @@
      "status": "확인"
     }
    ],
-   "room": "장영실관 103호 · 201-2호 / 다산관 303호"
+   "room": "장영실관 103호 · 201-2호 / 다산관 303호 · 6월 공고 402-1호",
+   "references": [
+    {
+     "board": "6월 공고",
+     "note": "같은 건물 6월 공고 · 장영실관 402-1호 · 다산관 303호",
+     "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0117&menuKey=TOfnnvp207",
+     "period": "2026-06-16 00시 ~ 2026-12-31 00시",
+     "conflict": false
+    }
+   ]
   },
   {
    "id": "biz-2026-0119",
@@ -907,46 +921,6 @@
      "status": "확인"
     }
    ]
-  },
-  {
-   "id": "biz-2026-0117",
-   "board": "사업공고",
-   "org": "대전일자리경제진흥원",
-   "title": "2026년 벤처타운 장영실관 및 다산관 추가 입주모집공고",
-   "category": "기타",
-   "siteStatus": "진행중",
-   "siteDday": "D-13",
-   "postPeriod": "2026-06-16 ~ 2026-12-31",
-   "applyPeriod": "2026-06-16 00시 ~ 2026-12-31 00시",
-   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0117&menuKey=TOfnnvp207",
-   "hints": [
-    "별도 ) 이며 , 입주시점에 맞춰 일할계산되어 재산정 될 예정임 2. 모집기간 : 2026. 6. 16.( 화 ) ~ 2026. 12. 31.( 목 ) 3. 건"
-   ],
-   "files": [
-    "별표 1. 벤처타운 입주신청서(안).hwp",
-    "벤처타운+입주기업+모집공고(2026.06.16).hwp"
-   ],
-   "docs": [
-    {
-     "name": "벤처타운 입주기업 모집공고(2026.06.16).hwp",
-     "format": "HWP",
-     "addresses": [
-      "대덕구 신일동로 105",
-      "대덕구 신일서로85번길 91"
-     ],
-     "hash": "9beda47d46478638c6b8a754acd5395129c750f115f85b38ecb7d91166efe74b",
-     "matches": [
-      {
-       "start": "2026-06-16",
-       "end": "2026-12-31",
-       "time": null,
-       "quote": "모집기간 : 2026. 6. 16.(화) ~ 2026. 12. 31.(목)"
-      }
-     ],
-     "status": "확인"
-    }
-   ],
-   "room": "장영실관 402-1호 · 다산관 303호 중복 안내"
   },
   {
    "id": "biz-2025-0110",
@@ -3288,7 +3262,8 @@
    "hints": [],
    "addresses": [],
    "docs": [],
-   "reviewReason": "접수 근거 확인 필요"
+   "reviewReason": "접수 근거 확인 필요",
+   "superseded": "portal-810"
   },
   {
    "id": "source-3150361737fb83",

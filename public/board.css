@@ -261,3 +261,20 @@ article{border-radius:16px;box-shadow:0 3px 8px #38230a04}
 #panel[open]{display:flex;flex-direction:column}
 #panel[open]>*{flex:none}
 #panel .drawerFoot{margin-top:auto}
+
+/* 첫 화면: 마감 목록이 먼저 */
+.intro{padding:28px 0 6px}
+.intro h1{margin:0 0 8px;font-size:clamp(26px,3.4vw,38px)}
+.intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.6;max-width:640px}
+.manualNote{color:#8a5a00!important}
+/* 앰플랩 테마: 초록 #00B14F · 진한 초록 #00843B (마감이 급한 빨강은 의미 색이라 그대로) */
+:root{--green:#00843B;--ink:#101814;--muted:#5b6660;--line:#dfe5e1}
+body{background:#f6f8f6}
+h1,.intro h1{color:#101814}
+nav button[aria-pressed=true],.skip{background:#00843B!important;color:#fff}
+.out{background:#00843B!important;color:#fff!important;border-color:#00843B!important}
+.out:hover{background:#006b30!important}
+.proof,dialog a{color:#00843B}
+#refresh{color:#00843B;border-color:#b8dcc6}
+.intro b{color:#00843B}
+.brand{color:#101814}

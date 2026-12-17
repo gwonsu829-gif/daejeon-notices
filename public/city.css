@@ -1,10 +1,11 @@
-#atlas[hidden],body:has(#atlas:not([hidden])) .hero{display:none}
+#atlas[hidden]{display:none}
+#atlas{margin-top:48px!important}
 body:has(#atlas:not([hidden])) header{position:static;color:#102f3b;background:#faf9f3}
 body:has(#atlas:not([hidden])) .top{border-color:#cbd3cf}
 #atlas{--ink:#103348;--red:#b73e1b;display:grid;grid-template-columns:34% 66%;margin-top:18px;color:var(--ink)}
 #sheet{grid-area:1/1;background:#fffdf5;padding:40px 24px 30px 27px;display:flex;flex-direction:column;justify-content:center}
 .edition{font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--red)}
-#atlas h1{font-size:clamp(27px,2.55vw,36px);margin:13px 0 27px;letter-spacing:-.06em;color:var(--ink)}
+#atlas h2{font-size:clamp(27px,2.55vw,36px);margin:13px 0 27px;letter-spacing:-.06em;color:var(--ink)}
 #place{border-top:2px solid;padding:23px 0;min-height:164px}
 #place b{color:var(--red);font-size:16px}
 #place h2{font-size:22px;margin:10px 0 6px;letter-spacing:-.05em}
@@ -66,3 +67,8 @@ body:has(#atlas:not([hidden])) .top{border-color:#cbd3cf}
 #credits p,#breakdown p{line-height:1.65}
 #breakdown .trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
 .trace a{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:10px;background:white;border-radius:6px}
+/* 앰플랩 테마 */
+#atlas{--ink:#101814}
+#atlas .pin{background:#2a3630}
+#atlas .pin[aria-current=true]{background:#00843B}
+#read{background:#00843B!important}

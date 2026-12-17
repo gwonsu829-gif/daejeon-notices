@@ -83,6 +83,7 @@ function card(n){
  }else date.append(el('small','',n.bucket==='rolling'?'잔여 공간 문의':n.bucket==='archive'?'지난 게시기간':'원문 대조 필요'));
  const mid=el('div','body');
  const org=el('div','org',n.org||n.board);
+ if(n.verifiedOn)org.append(el('b','unit','직접 확인'));
  if(n.room) org.append(el('b','unit',n.room));
  const title=el('h3');
  const open=el('button','subject',n.title);open.setAttribute('aria-haspopup','dialog');title.append(open);
@@ -95,7 +96,7 @@ function card(n){
  if(n.manual) lines.append(el('p','','기업마당에서 신청 마감 14시를 직접 확인해 보완했어요. 2027년 12월 31일은 입주 종료일입니다.'),link(n.proof,'기업마당 근거 확인','proof'));
  if(n.historical)lines.append(el('p','','보관한 게시판 본문에서 호실과 접수기간을 추출했습니다.'));
  if(n.verifiedOn)lines.append(el('p','','직접 대조일 '+n.verifiedOn+' · 자동 갱신 대상에서 제외'));
- for(const v of n.references||[])lines.append(link(v.url,v.board+(v.conflict?' · 접수기간 상이, 원문 확인':' · 동일 공고 대조'),'proof'));
+ for(const v of n.references||[])lines.append(link(v.url,v.note||v.board+(v.conflict?' · 접수기간 상이, 원문 확인':' · 동일 공고 대조'),'proof'));
  for(const a of n.geo||[])lines.append(el('p','',a.address));
  if(n.locationWarning)lines.append(el('p','',n.locationWarning));
  for(const f of n.flags)lines.append(el('p','',f));
@@ -103,6 +104,7 @@ function card(n){
  lines.append(el('small','','출처  ·  '+n.board));
  why.append(toggle,lines);
  mid.append(org,title);
+ if(n.verifiedOn)mid.append(el('p','hint manualNote','자동 수집 아님 · '+n.verifiedOn+' 기관 원문을 직접 확인해 넣은 공고(수집이 막힌 기관)'));
  if(n.locationWarning)mid.append(el('p','hint','출처 간 위치 불일치 · 기관 원문 확인'));
  if(n.manual||n.id==='ks-179966'&&n.documentFixed)mid.append(el('p','hint','이메일 접수  ·  서구 거주 청년 대상  ·  세부 자격은 원문 확인'));
  else if(n.bucket==='open'&&!n.endTime)mid.append(el('p','hint','종료 시각은 기관에 확인하세요.'));
@@ -114,7 +116,7 @@ function card(n){
  detail.onclick=open.onclick=()=>inspect(n,lines);
  if(n.docs?.length) lines.append(el('p','briefQuote',n.docs.map(d=>d.matches?.[0]?.quote||d.status).join(' / ')));
  const latest=(data.history||[]).find(h=>h.id===n.id&&+new Date(data.fetchedAt)-Date.parse(h.at)<86400000);
- if(latest)org.prepend(el('b','unit',latest.kind));
+ if(latest&&!n.verifiedOn)org.prepend(el('b','unit',latest.kind));
  tools.append(detail,why);
  for(const v of mapUpdate?.locations(n.id)||[]){
    const focus=el('button','detail',v.key<2?v.name+' 위치':'지도 보기');

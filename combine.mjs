@@ -47,5 +47,21 @@ export function combine(primary,others){
   if(n.id==='biz-2026-0176'&&n.locationWarning)n.locationNote=n.locationWarning;
   if(n.id==='portal-852')n.locationNote='포털 간 시작일 표기가 달라 첨부 공고문의 11월 26일을 기준으로 했습니다.';
  }
+ tidy(rows,joins);
  return {rows,joins};
+}
+export function tidy(rows,joins){
+ // 날짜를 못 읽은 공고가 같은 이름의 공고(기간이 있는 것)와 겹치면 옛 판으로 보고 뺀다
+ const core=t=>t.replace(/20\d\d년?|대전광역시|[「」『』\[\]()\s]/g,'');
+ for(const n of rows)if(!n.applyPeriod&&!n.postPeriod&&!n.superseded){
+  const newer=rows.filter(m=>m!==n&&(m.applyPeriod||m.postPeriod)&&core(m.title)===core(n.title)).sort((a,b)=>(b.applyPeriod||b.postPeriod).localeCompare(a.applyPeriod||a.postPeriod))[0];
+  if(newer)n.superseded=newer.id;
+ }
+ // 벤처타운 6월·10월 공고는 같은 건물·같은 마감이라 한 장으로 묶고, 6월 공고는 근거 링크로 남긴다
+ const june=rows.find(n=>n.id==='biz-2026-0117'),oct=rows.find(n=>n.id==='biz-2026-0165');
+ if(june&&oct&&parsePeriod(june.applyPeriod).end===parsePeriod(oct.applyPeriod).end){
+  (oct.references??=[]).push({board:'6월 공고',note:'같은 건물 6월 공고 · 장영실관 402-1호 · 다산관 303호',url:june.url,period:june.applyPeriod,conflict:false});
+  if(oct.room)oct.room+=' · 6월 공고 402-1호';
+  rows.splice(rows.indexOf(june),1);joins.push({kept:oct.id,removed:june.id,conflict:false});
+ }
 }

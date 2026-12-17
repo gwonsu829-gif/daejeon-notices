@@ -196,3 +196,20 @@ test('서구 14시 대조값은 기간 변경 시 무효',()=>{
  assert.equal(classify(n,now).bucket,'closed');
  assert.equal(classify({...n,applyPeriod:'2026-12-07 ~ 2026-12-20'},now).manual,false);
 });
+
+test('날짜 없는 옛 공고는 같은 이름의 가장 최근 공고로 넘기고, 벤처타운 6월·10월 공고는 한 장으로 묶는다', async () => {
+  const { tidy } = await import('./combine.mjs');
+  const rows = [
+    { id: 'a', title: '「서구 창업허브센터」 입주기업 모집 공고' },
+    { id: 'b', title: '2026년 대전광역시 서구 창업허브센터 입주기업 모집 공고', postPeriod: '2026-11-13 ~' },
+    { id: 'c', title: '「서구 창업허브센터」 입주기업 모집 공고', postPeriod: '2025-03-04 ~ 2025-03-21' },
+    { id: 'biz-2026-0117', title: '벤처타운', applyPeriod: '2026-06-16 ~ 2026-12-31', url: 'https://x/6' },
+    { id: 'biz-2026-0165', title: '벤처타운', applyPeriod: '2026-10-29 ~ 2026-12-31', url: 'https://x/10', room: '103호' },
+  ];
+  const joins = [];
+  tidy(rows, joins);
+  assert.equal(rows.find(n => n.id === 'a').superseded, 'b');
+  assert.equal(rows.find(n => n.id === 'c').superseded, undefined);
+  assert.ok(!rows.some(n => n.id === 'biz-2026-0117'));
+  assert.equal(rows.find(n => n.id === 'biz-2026-0165').references[0].url, 'https://x/6');
+});

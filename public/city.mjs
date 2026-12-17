@@ -108,9 +108,9 @@ export function createAtlas(read){
    for(let i=2;i<p.length;i+=2){
     const x=p[i-2],y=p[i-1],a=p[i],b=p[i+1];
     const light=(x-a)*(y-b)>0;
-    path([x,y,a,b,a,b-z,x,y-z],on?(light?'#a93415':'#d4512d'):(light?'#b3b9b3':'#d2d1c6'));
+    path([x,y,a,b,a,b-z,x,y-z],on?(light?'#006b30':'#00a04a'):(light?'#b3b9b3':'#d2d1c6'));
    }
-   path(p,on?'#ff7648':'#fffcf1',z);ctx.strokeStyle=on?'#c14623':'#adafa760';ctx.lineWidth=.8;ctx.stroke();
+   path(p,on?'#3fd07c':'#fffcf1',z);ctx.strokeStyle=on?'#00843b':'#adafa760';ctx.lineWidth=.8;ctx.stroke();
   }
   const pin=$('pins').firstChild;
   if(pin){pin.style.left=w/2+'px';pin.style.top=cy-lift+'px'}
