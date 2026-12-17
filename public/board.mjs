@@ -221,7 +221,7 @@ function status(){
  $('#breakdown').replaceChildren(el('b','','모은 글 '+list.length+'건'),el('p','counts',counts.join(' · ')),el('p','',local?'진흥원 다중 검색과 기업마당, 기관 공개 목록을 대조합니다. 기관 요청은 2초 간격이며, 10분 안에 다시 누르면 직전 수집본을 사용합니다.':'매일 오전 6시에 자동으로 모은 자료예요. "새로 불러오기"는 가장 최근 수집본을 다시 읽어요.'),link(url,'공개 데이터 확인','proof'));
  const reports=el('div','reports');
  const docs=list.flatMap(n=>n.docs||[]);
- for(const [name,value] of [['같은 공고 합침',(data.source.joins||[]).length+'건'],['K-Startup 공식 자료',data.source.kstartup?data.source.kstartup.kept+'건':'없음'],['첨부 공고문 읽음',docs.filter(d=>d.matches.length).length+' / '+docs.length+'건']]){
+ for(const [name,value] of [['같은 공고 합침',(data.source.joins||[]).length+'건'],['K-Startup 공식 자료',data.source.kstartup?(data.source.kstartup.reused?data.source.kstartup.reused+'건(지난 수집본)':data.source.kstartup.kept+'건'):'없음'],['첨부 공고문 읽음',docs.filter(d=>d.matches.length).length+' / '+docs.length+'건']]){
    const unit=el('div');unit.append(el('small','',name),el('strong','',value));reports.append(unit);
  }
  $('#breakdown').prepend(reports);

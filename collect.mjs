@@ -84,13 +84,19 @@ for (const n of live) {
   catch (e) { n.detailError = String(e.message); }
 }
 
-// 공식 창구(K-Startup 공개 자료). 열쇠가 없으면 건너뛰고, 있는데 실패하면 전체를 멈춘다(반쪽 자료를 올리지 않기 위해).
+// 공식 창구(K-Startup 공개 자료). 열쇠가 없으면 건너뛰고, 연결이 안 되면 지난 수집본의 K-Startup 공고를 그대로 쓴다.
 let kstartup = null;
 const key = (process.env.DATA_GO_KR_KEY || '').trim();
 if (key) {
   console.log('K-Startup 확인');
-  const r = await fetchKstartup(key);
-  kstartup = { received: r.received, kept: r.notices.length };
+  let r;
+  try { r = await fetchKstartup(key); kstartup = { received: r.received, kept: r.notices.length }; }
+  catch (e) { // GitHub 서버에서 data.go.kr 연결이 자주 막힘(2026-12-18 두 번). 전체를 멈추지 말고 지난 수집본의 K-Startup 공고를 그대로 쓴다
+    const old = existsSync('public/notices.json') ? JSON.parse(readFileSync('public/notices.json', 'utf8')).notices.filter(n => n.board === 'K-Startup') : [];
+    if (!old.length) throw e;
+    r = { received: 0, notices: old }; kstartup = { error: e.message, reused: old.length };
+    console.log(`  ${e.message} → 지난 수집본 ${old.length}건 그대로 씀`);
+  }
   notices.unshift(...r.notices); // 같은 공고가 양쪽에 있으면 접수기간이 있는 공식 자료를 남긴다
   console.log(`  K-Startup 공식 자료: 대전·접수 중 ${r.received}건 중 공간 관련 ${r.notices.length}건`);
 } else console.log('  K-Startup 공식 자료: 열쇠(DATA_GO_KR_KEY)가 없어 건너뜀');
