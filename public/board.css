@@ -322,3 +322,10 @@ body{background:
  .day{min-height:46px;padding:5px 6px;font-size:12px}
  .day .cnt{font-size:10px}
 }
+/* PC: 브랜드는 왼쪽 메뉴 맨 위로 */
+.sideBrand{display:none}
+@media (min-width:1180px){
+ #side{padding-top:14px}
+ #side .sideBrand{display:flex;align-items:center;gap:10px;height:46px;margin:0 4px 22px;padding:0 6px;font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
+ header .brand{visibility:hidden}
+}
