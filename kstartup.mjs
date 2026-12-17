@@ -32,7 +32,13 @@ export async function fetchKstartup(key) {
   const rows = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const qs = new URLSearchParams({ serviceKey: key, returnType: 'json', page, perPage: 100, 'cond[supt_regin::LIKE]': '대전', 'cond[rcrt_prgs_yn::EQ]': 'Y' });
-    const res = await fetch(`${API}?${qs}`, { signal: AbortSignal.timeout(20000) });
+    let res;
+    for (let tryNo = 1; ; tryNo++) { // 연결이 잠깐 안 될 때가 있어(2026-12-18 GitHub에서 연결 시간 초과) 10초 쉬고 최대 3번까지
+      try { res = await fetch(`${API}?${qs}`, { signal: AbortSignal.timeout(20000) }); if (res.status < 500) break; }
+      catch (e) { if (tryNo >= 3) throw new Error('K-Startup API 연결 실패: ' + (e.cause?.code || e.name)); }
+      if (tryNo >= 3) break;
+      await new Promise(r => setTimeout(r, 10000));
+    }
     if (!res.ok) throw new Error(`K-Startup API ${res.status}`); // 주소(열쇠 포함)는 오류 글에 넣지 않는다
     const j = await res.json();
     if (!Array.isArray(j.data)) throw new Error('K-Startup API: 응답 모양이 바뀜');
