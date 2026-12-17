@@ -213,3 +213,11 @@ test('날짜 없는 옛 공고는 같은 이름의 가장 최근 공고로 넘�
   assert.ok(!rows.some(n => n.id === 'biz-2026-0117'));
   assert.equal(rows.find(n => n.id === 'biz-2026-0165').references[0].url, 'https://x/6');
 });
+
+test('원문 미리보기는 제목 뒤 본문만 남기고 메일·전화·담당자를 가린다', async () => {
+  const { preview } = await import('./parse.mjs');
+  const p = preview('메뉴 홈 공지 창업센터 입주 모집 공고 담당자 홍길동 042-123-4567 abc@ex.kr □ 모집기간 2026. 12. 1 ~ 12. 31 □ 모집대상 대전 소재 창업 7년 이내 기업 1. 신청 방법 이메일 접수 다음글 다른 공고', '창업센터 입주 모집 공고');
+  assert.ok(!p.includes('메뉴') && !p.includes('다른 공고'));
+  assert.ok(!/홍길동|4567|abc@/.test(p));
+  assert.ok(p.includes('[전화 가림]') && p.includes('[메일 가림]') && p.includes('\n□ 모집기간 2026. 12. 1 ~') && p.includes('\n1. 신청'));
+});

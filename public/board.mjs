@@ -44,6 +44,7 @@ function inspect(n,lines){
  body.append(el('p','org',n.org),h);
  if(n.room)body.append(el('strong','unit',n.room));
  body.append(el('h3','','마감 판정'),el('p','verdict',badge(n)+(n.deadline?'  ·  '+n.deadline+' '+(n.endTime||'시각 확인 필요'):'')),lines.cloneNode(true));
+ if(n.preview){body.append(el('h3','','원문 미리보기'),el('div','previewText',n.preview),el('p','hint','원문 일부를 옮겼어요 · 메일·전화·담당자는 가렸어요 · 신청 전에 기관 원문을 확인하세요.'))}
  if(n.docs?.length){
    body.append(el('h3','','첨부 공고문'));
    for(const d of n.docs){
@@ -110,7 +111,7 @@ function card(n){
  else if(n.bucket==='open'&&!n.endTime)mid.append(el('p','hint','종료 시각은 기관에 확인하세요.'));
  else if(n.bucket==='unknown')mid.append(el('p','hint',n.flags[0]));
  const tools=el('div','tools');
- const detail=el('button','detail',n.docs?.length?'첨부 근거 · 상세 보기':'상세 보기');
+ const detail=el('button','detail',n.preview?'원문 미리보기':n.docs?.length?'첨부 근거 · 상세 보기':'상세 보기');
  detail.setAttribute('aria-haspopup','dialog');
  detail.setAttribute('aria-label',n.title+' '+detail.textContent);
  detail.onclick=open.onclick=()=>inspect(n,lines);

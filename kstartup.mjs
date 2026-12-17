@@ -1,3 +1,4 @@
+import { preview } from './parse.mjs';
 // 공식 창구: 공공데이터포털의 "창업진흥원_K-Startup 조회서비스"(지원사업 공고 정보).
 // 게시판 화면을 읽는 게 아니라 기관이 열어 둔 자료를 받는다. 열쇠는 환경변수 DATA_GO_KR_KEY.
 const API = 'https://apis.data.go.kr/B552735/kisedKstartupService02/getAnnouncementInformation02';
@@ -21,6 +22,7 @@ export function toNotice(d) {
     postPeriod: '',
     applyPeriod: b ? `${a} ~ ${b}` : a ? `${a} ~` : '',
     url: (d.detl_pg_url || '').replace(/^(?!https?:)/, 'https://'),
+    preview: preview(d.pbanc_ctnt || ''),
     hints: [d.pbanc_ctnt, d.eval_method].filter(Boolean).map(s => s.replace(/\s+/g, ' ').trim().slice(0, 200)),
   };
 }

@@ -1,3 +1,4 @@
+import {preview} from './parse.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {read} from './sources-http.mjs';
@@ -20,6 +21,7 @@ async function details(n,html,biz=false){
  if(hit?.rolling)n.hints.push('상시 모집');
  if(new Set(hits.map(m=>m.end||'상시')).size>1)n.conflict=true;
  n.addresses=locationEvidence(body);
+ n.preview=preview(body,biz?'':n.title);
  n.docs=[];
  if(n.org==='산업단지관리공단'){
   const at=html.match(/class="if_date">[^\n]*?(\d\d-\d\d-\d\d) /)?.[1];

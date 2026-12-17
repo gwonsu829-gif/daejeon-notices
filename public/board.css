@@ -278,3 +278,5 @@ nav button[aria-pressed=true],.skip{background:#00843B!important;color:#fff}
 #refresh{color:#00843B;border-color:#b8dcc6}
 .intro b{color:#00843B}
 .brand{color:#101814}
+
+.previewText{white-space:pre-line;max-height:340px;overflow:auto;background:#f6f8f6;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.75;color:#24302a}
