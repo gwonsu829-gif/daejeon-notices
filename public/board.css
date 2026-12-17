@@ -238,3 +238,24 @@ nav{background:#ecebe3}
 #place p:first-of-type:before{content:'';width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url(./art/icons/map-pin.svg) center/contain no-repeat;mask:url(./art/icons/map-pin.svg) center/contain no-repeat}
 @media (prefers-reduced-motion:no-preference){.heroArt{animation:rise .9s var(--ease) .1s both}}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.heroArt{order:-1;max-height:170px;width:auto;justify-self:start}.mapArt{display:none}}
+/* 배경 살리기: 첫 화면을 초록 무대로, 페이지 전체에 옅은 점 격자(평면도 느낌) */
+body{background:
+ radial-gradient(#d9d6c8 1px,transparent 1.2px) 0 0/22px 22px,
+ var(--bg)}
+.intro{position:relative;isolation:isolate;margin-top:20px;padding:44px 40px 32px;border-radius:32px;overflow:hidden;
+ background:
+  radial-gradient(520px 320px at 88% 18%,#bdeccf 0,#bdeccf00 70%),
+  radial-gradient(420px 260px at 8% 110%,#fff1c9 0,#fff1c900 70%),
+  linear-gradient(160deg,#effaf3 0%,#f9f8f2 70%);
+ border:1px solid #dcefe2}
+.intro:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.55;
+ background:linear-gradient(#cfe8d8 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#cfe8d8 1px,transparent 1px) 0 0/40px 40px;
+ -webkit-mask:linear-gradient(115deg,transparent 30%,#000 75%);mask:linear-gradient(115deg,transparent 30%,#000 75%)}
+.intro .stat{background:#ffffffd9;backdrop-filter:blur(6px);border-color:#e3eee6}
+.sync{border-top:0}
+@media (prefers-reduced-motion:no-preference){
+ .intro{background-size:auto,auto,100% 100%;animation:none}
+ .intro:after{content:'';position:absolute;z-index:-1;width:260px;height:260px;right:-60px;bottom:-90px;border-radius:50%;background:#00b14f1f;filter:blur(10px);animation:drift 9s ease-in-out infinite alternate}
+ @keyframes drift{to{translate:-40px -30px;scale:1.15}}
+}
+@media (max-width:680px){.intro{margin:12px -4px 0;padding:24px 18px 20px;border-radius:24px}}
