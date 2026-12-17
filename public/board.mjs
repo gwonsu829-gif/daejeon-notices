@@ -196,7 +196,7 @@ function render(force=false){
  if(!count){
    const reset=el('button','out','전체 모집 공고 보기');
    reset.onclick=()=>{active='all';search.value=query='';size=10;render(true)};
-   items.append(el('p','empty',query?'일치하는 공고가 없어요. 다른 검색어나 상태를 선택하세요.':'이 상태의 공고가 없어요.'),reset);
+   const art=el('img','emptyArt');art.src='./art/shared-workspace.svg';art.alt='';items.append(art,el('p','empty',query?'일치하는 공고가 없어요. 다른 검색어나 상태를 선택하세요.':'이 상태의 공고가 없어요.'),reset);
  }
  if(count>size){
    const more=el('button','more','더 보기  +'+Math.min(10,count-size));

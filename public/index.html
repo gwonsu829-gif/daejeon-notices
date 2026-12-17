@@ -10,7 +10,7 @@
 <header><div class="wrap top"><a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="">자리있나요</a><div class="info"><time id="today"></time><button id="guide">이용 안내 <span>?</span></button></div></div></header>
 <main class="wrap">
 
-<section class="intro"><p class="eyebrow">대전 · 창업공간 입주 모집</p><h1>마감 전에,<br>빈자리를 먼저 찾아요</h1><p class="lead">흩어진 입주 공고를 한곳에 모아 <b>접수 마감이 가까운 순서</b>로 보여 드려요.</p><div id="stats"></div></section>
+<section class="intro"><div class="hero"><div class="heroText"><p class="eyebrow">대전 · 창업공간 입주 모집</p><h1>마감 전에,<br>빈자리를 먼저 찾아요</h1><p class="lead">흩어진 입주 공고를 한곳에 모아 <b>접수 마감이 가까운 순서</b>로 보여 드려요.</p></div><img class="heroArt" src="./art/building.svg" alt="" width="1010" height="771"></div><div id="stats"></div></section>
 <section class="sync"><div><button id="origin" aria-expanded="false" aria-controls="breakdown">공고 출처 <span>⌄</span></button><span id="updated"></span></div>
 <button id="refresh" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span>새로 불러오기</span></button></section>
 <div id="breakdown" hidden></div><div id="message" role="status"></div>
@@ -24,7 +24,7 @@
 <span id="scale"></span><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
 </div>
 <div id="sheet">
-<div class="edition">입주 공간 지도</div><h2>지금 모집 중인 건물</h2>
+<img class="mapArt" src="./art/best-place.svg" alt="" width="320" height="200"><div class="edition">입주 공간 지도</div><h2>지금 모집 중인 건물</h2>
 <div id="place" aria-live="polite"></div>
 <div class="pager"><button id="prev" aria-label="이전 건물">←</button><span id="pageNum"></span><button id="next" aria-label="다음 건물">→</button><button id="read">공고 보기</button></div>
 </div>
