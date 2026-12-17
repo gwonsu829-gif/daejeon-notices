@@ -20,19 +20,32 @@ const keyOf=n=>n.id+'-'+(n.room||'');
 const stars=new Set((()=>{try{return JSON.parse(localStorage.getItem('stars')||'[]')}catch{return []}})());
 const go=t=>(typeof t==='string'?document.querySelector(t):t)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const toast=document.querySelector('#toast');let toastTimer;
-const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('on'),2800)};
-// 왼쪽 메뉴: 준비 중인 버튼은 없는 기능을 있는 척하지 않고 안내만 한다
-const soon={alarm:'마감 알림은 다음 단계에서 만들어요. 지금은 마감 달력의 "내 캘린더에 넣기"로 미리 알림을 받을 수 있어요.',fit:'공고마다 자격 조건 표기가 달라서, 정확히 거를 수 있게 되면 열게요.',docs:'공고 원문에서 자주 요구하는 서류를 출처와 함께 모으는 중이에요.'};
+const say=t=>{(document.querySelector('dialog[open]')||document.body).append(toast);toast.textContent=t;toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('on'),2800)};
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 화면을 바꿀 때 부드럽게 이어 주기(지원 브라우저만, 움직임 줄이기 설정이면 바로 바꿈)
+const morph=f=>document.startViewTransition&&!reduce()?document.startViewTransition(f):f();
+// 아직 없는 기능은 '곧 나올 기능' 캡슐 안에 접어 둔다(누르면 펼쳐짐)
+const soonBox=document.querySelector('#soon'),soonToggle=document.querySelector('#soonToggle');
+const setSoon=open=>{soonBox.classList.toggle('open',open);soonToggle.setAttribute('aria-expanded',String(open))};
+soonToggle.onclick=()=>setSoon(!soonBox.classList.contains('open'));
+document.addEventListener('click',e=>{if(soonBox.classList.contains('open')&&!soonBox.contains(e.target))setSoon(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&soonBox.classList.contains('open')){setSoon(false);soonToggle.focus()}
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();search.focus();search.select()}
+});
+const toTop=document.querySelector('#toTop');
+toTop.onclick=()=>scrollTo({top:0,behavior:reduce()?'auto':'smooth'});
+addEventListener('scroll',()=>{toTop.hidden=scrollY<900},{passive:true});
+const starCount=()=>{const b=document.querySelector('#side [data-go=star]');b.dataset.count=stars.size||''};
 for(const b of document.querySelectorAll('#side [data-go]'))b.onclick=()=>{
  const g=b.dataset.go;
  if(g==='talk')return;
- if(soon[g])return say(soon[g]);
  for(const x of document.querySelectorAll('#side [aria-current]'))x.removeAttribute('aria-current');
  if(g!=='guide')b.setAttribute('aria-current','true');
- if(g==='home'){active='all';pickDay='';size=10;render(true);scrollTo({top:0,behavior:'smooth'})}
+ if(g==='home'){active='all';pickDay='';size=10;morph(()=>render(true));scrollTo({top:0,behavior:'smooth'})}
  else if(g==='cal')go('#cal');
  else if(g==='map'){if(document.querySelector('#atlas').hidden)say('지도를 불러오지 못했어요. 목록에서 위치를 확인하세요.');else go('#atlas')}
- else if(g==='rolling'||g==='star'){active=g;pickDay='';size=10;render(true);go('#feed')}
+ else if(g==='rolling'||g==='star'){active=g;pickDay='';size=10;morph(()=>render(true));go('#feed')}
  else if(g==='orgs'){document.querySelector('#breakdown').hidden=false;document.querySelector('#origin').setAttribute('aria-expanded','true');go('.sync')}
  else if(g==='guide')document.querySelector('#manual').showModal();
 };
@@ -68,7 +81,7 @@ function calendar(a,day){
    const dd=list[0]?.dday;
    const c=el('button','day'+(date===day?' today':'')+(date<day?' past':'')+(list.length?(dd===0?' d0':dd<=7?' d7':' dl'):'')+(date===pickDay?' picked':''));
    c.append(el('span','num',d));
-   if(list.length){c.append(el('span','cnt',list.length+'건'));c.onclick=()=>{pickDay=pickDay===date?'':date;active='all';size=10;render(true);if(pickDay)go('#feed')}}
+   if(list.length){c.append(el('span','cnt',list.length+'건'));c.onclick=()=>{pickDay=pickDay===date?'':date;active='all';size=10;morph(()=>render(true));if(pickDay)go('#feed')}}
    else c.disabled=true;
    c.setAttribute('aria-label',m+'월 '+d+'일'+(list.length?' 마감 '+list.length+'건':''));
    if(date===pickDay)c.setAttribute('aria-pressed','true');
@@ -94,7 +107,7 @@ function badge(n){
 }
 const panel=$('#panel');
 panel.onclick=e=>{if(e.target===panel && e.clientX<panel.getBoundingClientRect().left)panel.close()};
-panel.onclose=()=>{document.body.classList.remove('reading')};
+panel.onclose=()=>{document.body.classList.remove('reading');if(location.hash.startsWith('#n='))window.history.replaceState(null,'',location.pathname+location.search)};
 function remaining(n){
  const minutes=Math.ceil((Date.parse(n.deadline+'T'+n.endTime+':00+09:00')-Date.now())/60000);
  return minutes>0?(minutes>=60?Math.floor(minutes/60)+'시간 ':'')+(minutes%60||minutes<60?minutes%60+'분 ':'')+'남음':'마감';
@@ -137,7 +150,12 @@ function inspect(n,lines){
  for(const row of history)body.append(el('p','hint',stamp(row.at)+' · '+row.kind+' · '+(row.from||'미등록')+' → '+(row.to||'기간 미상')));
  if(!history.length)body.append(el('p','hint','기록을 시작한 뒤 바뀐 적이 없어요.'));
  const bottom=el('div','drawerFoot');
- bottom.append(link(n.url,'기관 원문 열기','out'));
+ const share=el('button','ghostBtn','공유');
+ share.onclick=async()=>{const url=location.origin+location.pathname+'#n='+encodeURIComponent(keyOf(n));
+   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:n.title,text:(n.org||'')+' · '+badge(n),url});return}await navigator.clipboard.writeText(url);say('공고 링크를 복사했어요. 붙여 넣으면 이 공고가 바로 열려요.')}catch(e){if(e?.name!=='AbortError')say('링크를 복사하지 못했어요: '+url)}};
+ const add=el('button','ghostBtn','캘린더에 넣기');add.onclick=()=>exportIcs([n]);add.disabled=!n.deadline;if(!n.deadline)add.title='마감일이 없는 공고예요';
+ bottom.append(share,add,link(n.url,'기관 원문 열기','out'));
+ window.history.replaceState(null,'','#n='+encodeURIComponent(keyOf(n)));
  panel.replaceChildren(top,body,bottom);
  document.body.classList.add('reading');
  panel.showModal();panel.scrollTop=0;close.focus();
@@ -160,7 +178,9 @@ function card(n){
  if(n.verifiedOn)org.append(el('b','unit','직접 확인'));
  if(n.room) org.append(el('b','unit',n.room));
  const title=el('h3');
- const open=el('button','subject',n.title);open.setAttribute('aria-haspopup','dialog');title.append(open);
+ const open=el('button','subject');
+ const at=query?n.title.toLowerCase().indexOf(query.trim().toLowerCase()):-1;
+ if(at>=0&&query.trim()){const q=query.trim().length;open.append(n.title.slice(0,at),el('mark','',n.title.slice(at,at+q)),n.title.slice(at+q))}else open.textContent=n.title;open.setAttribute('aria-haspopup','dialog');title.append(open);
  const lines=el('div','evidence');
  if(n.applyPeriod) lines.append(el('p','',(n.extracted?'본문 모집기간 · ':'접수기간 · ')+n.applyPeriod));
  if(n.postPeriod) lines.append(el('p','','게시기간 · '+n.postPeriod));
@@ -191,7 +211,7 @@ function card(n){
  const star=el('button','detail ghost starBtn');
  const mark=()=>{const on=stars.has(keyOf(n));star.textContent=on?'★ 관심':'☆ 관심';star.setAttribute('aria-pressed',String(on));star.setAttribute('aria-label',(on?'관심 공고에서 빼기 · ':'관심 공고에 담기 · ')+n.title)};
  mark();
- star.onclick=()=>{const k=keyOf(n);stars.has(k)?stars.delete(k):stars.add(k);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}mark();say(stars.has(k)?'관심 공고에 담았어요. 왼쪽 메뉴에서 모아 볼 수 있어요.':'관심 공고에서 뺐어요.');if(active==='star')render(true)};
+ star.onclick=()=>{const k=keyOf(n);stars.has(k)?stars.delete(k):stars.add(k);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}mark();starCount();say(stars.has(k)?'관심 공고에 담았어요. 왼쪽 메뉴에서 모아 볼 수 있어요.':'관심 공고에서 뺐어요.');if(active==='star')render(true)};
  tools.append(star);
  mid.append(tools);
  article.append(date,mid);
@@ -240,7 +260,7 @@ function render(force=false){
    b.setAttribute('aria-label',(t==='all'?'전체':names[t])+' '+(t==='all'?groupCount:a[t].length)+'건');
    b.append(el('span','',t==='all'?groupCount:a[t].length));
    b.setAttribute('aria-pressed',String(active===t));
-   b.onclick=()=>{active=t;size=10;render(true);const current=nav.querySelector('[aria-pressed=true]');current.focus({preventScroll:true});nav.scrollLeft=current.offsetLeft-14};
+   b.onclick=()=>{active=t;size=10;morph(()=>render(true));const current=nav.querySelector('[aria-pressed=true]');current.focus({preventScroll:true});nav.scrollLeft=current.offsetLeft-14};
    return b;
  }));
  nav.scrollLeft=left;
@@ -367,6 +387,9 @@ async function start(){
    status();
    feed.replaceChildren(warn,bar,summary,items);
    render(true);
+   starCount();
+   const want=decodeURIComponent((location.hash.match(/^#n=(.+)/)||[])[1]||'');
+   if(want){const a=arrange(data.notices,new Date());for(const t of Object.keys(a)){const n=(a[t]||[]).find(x=>keyOf(x)===want);if(n){card({...n,bucket:t}).querySelector('.detail').click();break}}}
    function tick(){render();setTimeout(tick,60010-Date.now()%60000)}
    setTimeout(tick,60010-Date.now()%60000);
    document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});

@@ -329,3 +329,71 @@ body{background:
  #side .sideBrand{display:flex;align-items:center;gap:10px;height:46px;margin:0 4px 22px;padding:0 6px;font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
  header .brand{visibility:hidden}
 }
+/* ── 스프링 모션(amicro 모핑 참고: 튀듯 멈추는 용수철 곡선 + 흐림에서 또렷하게) ── */
+:root{--spring:linear(0,0.221,0.474,0.716,0.92,1.07,1.164,1.207,1.21,1.185,1.144,1.097,1.052,1.014,0.986,0.969,0.961,0.961,0.966,0.974,0.982,0.991,0.998,1.003,1.006,1.007,1.007,1.006,1.005,1.003,1.002,1,0.999,0.999,0.999,0.999,0.999);--soft-spring:cubic-bezier(.34,1.3,.5,1)}
+/* 곧 나올 기능 캡슐: 알약 → 카드로 모핑 */
+#soon{margin-top:auto;padding-top:18px}
+#soonToggle{position:relative;z-index:1;display:flex;align-items:center;gap:9px;width:100%;height:42px;padding:0 8px 0 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;transition:border-radius .5s var(--spring),transform .4s var(--spring)}
+#soonToggle i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 #3ddc8499;animation:ping 2.4s ease-out infinite}
+#soonToggle span{flex:1;text-align:left}
+#soonToggle b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#ffffff26;font-size:12px;transition:transform .5s var(--spring)}
+#soonToggle:active{transform:scale(.96)}
+.soonList{display:grid;grid-template-rows:0fr;margin-top:-42px;border-radius:24px;background:var(--ink);color:#fff;transition:grid-template-rows .6s var(--spring),margin .6s var(--spring),border-radius .5s var(--spring),opacity .3s;opacity:0;pointer-events:none}
+.soonList>*{min-height:0;overflow:hidden}
+#soon.open .soonList{grid-template-rows:1fr;margin-top:-42px;opacity:1;pointer-events:auto}
+#soon.open #soonToggle{border-radius:20px 20px 0 0}
+#soon.open #soonToggle b{transform:scale(1.15);background:#3ddc8440}
+.soonList ul{list-style:none;margin:0;padding:48px 10px 4px}
+.soonList li{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;padding:10px 8px;border-radius:14px;opacity:0;filter:blur(6px);transform:translateY(8px) scale(.97);transition:opacity .3s,filter .4s,transform .55s var(--spring)}
+.soonList li:before{content:'';grid-row:span 2;width:18px;height:18px;margin-top:1px;background:#9ef0c0;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.soonList li b{font-size:13px}
+.soonList li span{font-size:12px;line-height:1.45;color:#ffffffa6}
+.soonList p{margin:0;padding:4px 18px 14px;font-size:12px;line-height:1.5;color:#ffffff8c;opacity:0;transition:opacity .3s .2s}
+#soon.open .soonList li{opacity:1;filter:none;transform:none}
+#soon.open .soonList li:nth-child(2){transition-delay:.05s}
+#soon.open .soonList li:nth-child(3){transition-delay:.1s}
+#soon.open .soonList p{opacity:1}
+@keyframes ping{0%{box-shadow:0 0 0 0 #3ddc8499}70%,100%{box-shadow:0 0 0 7px #3ddc8400}}
+@media (max-width:1179px){
+ #side{backdrop-filter:none;background:#fbfaf6}
+ #soon{margin:0;padding:0;flex:none;display:flex;align-items:center}
+ #soonToggle{width:auto;height:40px;margin:0 4px;padding:0 6px 0 12px;font-size:12px}
+ #soonToggle span{white-space:nowrap}
+ .soonList{position:fixed;left:12px;right:12px;bottom:84px;margin:0;transform-origin:bottom center;transform:translateY(16px) scale(.92);filter:blur(4px);transition:transform .55s var(--spring),filter .35s,opacity .25s,grid-template-rows .6s var(--spring)}
+ #soon.open .soonList{margin:0;transform:none;filter:none;box-shadow:0 18px 50px #0d1a1240}
+ #soon.open #soonToggle{border-radius:999px}
+ .soonList ul{padding-top:10px}
+}
+/* 메뉴 관심 개수 */
+#side [data-go=star][data-count]:not([data-count=''])::after{content:attr(data-count);margin-left:auto;min-width:22px;height:20px;padding:0 6px;display:grid;place-items:center;border-radius:999px;background:#fff0d9;color:#b45309;font-size:11px;font-weight:800}
+@media (max-width:1179px){#side [data-go=star][data-count]:not([data-count=''])::after{position:absolute;margin:0;translate:16px -14px;height:17px;min-width:17px;font-size:10px}#side [data-go]{position:relative}}
+/* 알림 말풍선: 작은 알약이 커지며 등장(다이내믹 아일랜드 느낌) */
+#toast{transform:scale(.6);filter:blur(6px);transition:opacity .25s,translate .5s var(--spring),transform .55s var(--spring),filter .3s}
+#toast.on{transform:none;filter:none}
+/* 맨 위로 */
+#toTop{position:fixed;z-index:19;right:22px;bottom:24px;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0d1a121f;display:grid;place-items:center;animation:pop .45s var(--spring)}
+#toTop:before{content:'';width:20px;height:20px;background:var(--ink);-webkit-mask:url(./art/icons/chevron-left.svg) center/contain no-repeat;mask:url(./art/icons/chevron-left.svg) center/contain no-repeat;rotate:90deg}
+#toTop:hover{transform:translateY(-2px)}
+@media (max-width:1179px){#toTop{bottom:88px;right:14px}}
+/* 상세 창 아래 버튼 */
+.drawerFoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghostBtn{height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;transition:transform .4s var(--spring),background .2s}
+.ghostBtn:hover:not(:disabled){background:#f3f2ec}
+.ghostBtn:active:not(:disabled){transform:scale(.95)}
+.ghostBtn:disabled{opacity:.45;cursor:not-allowed}
+.drawerFoot .out{margin-left:auto}
+/* 검색어 강조 */
+.subject mark{background:#d8f5e3;color:inherit;border-radius:4px;padding:0 2px}
+/* 눌렀을 때 손맛: 용수철로 살짝 눌림 */
+#side [data-go],nav button,.detail,.stat,.day,.ics,.calNav,.more{transition-timing-function:var(--spring)}
+#side [data-go]:active,nav button:active,.detail:active,.ics:active,.calNav:active{transform:scale(.95)}
+nav button{transition:background .45s var(--spring),color .2s,box-shadow .45s var(--spring),transform .4s var(--spring)}
+.day.picked{animation:pop .5s var(--spring)}
+/* 화면 전환(탭·날짜·메뉴): 흐림에서 또렷하게 */
+::view-transition-old(root){animation:.18s ease-in both vtOut}
+::view-transition-new(root){animation:.42s var(--spring) both vtIn}
+@keyframes vtOut{to{opacity:0;filter:blur(4px)}}
+@keyframes vtIn{from{opacity:0;filter:blur(6px);transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+#side>*{flex-shrink:0}
+dialog #toast{left:auto;right:20px;bottom:92px;max-width:min(520px,calc(100vw - 40px));translate:0 12px}dialog #toast.on{translate:0 0}
