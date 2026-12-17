@@ -57,7 +57,7 @@ for(const b of document.querySelectorAll('#side [data-go]'))b.onclick=()=>{
  for(const x of document.querySelectorAll('#side [aria-current]'))x.removeAttribute('aria-current');
  if(g!=='guide')b.setAttribute('aria-current','true');
  if(g==='home'||g==='rolling'||g==='star'){active=g==='home'?'all':g;pickDay='';size=10;morph(()=>{setView(g==='home'?'home':'list');render(true)})}
- else if(g==='cal'){pickDay='';morph(()=>{setView('cal');render(true)})}
+ else if(g==='cal'){pickDay='';active='all';morph(()=>{setView('cal');render(true)})}
  else if(g==='map'){if(document.querySelector('#atlas').hidden)say('지도를 불러오지 못했어요. 목록에서 위치를 확인하세요.');else morph(()=>setView('map'))}
  else if(g==='orgs'){document.querySelector('#breakdown').hidden=false;document.querySelector('#origin').setAttribute('aria-expanded','true');morph(()=>setView('orgs'))}
  else if(g==='guide')document.querySelector('#manual').showModal();
@@ -148,7 +148,7 @@ function inspect(n,lines){
    body.append(el('h3','','첨부 공고문'));
    for(const d of n.docs){
      const doc=el('section','paper');
-     doc.append(el('b','',d.name));
+     doc.append(el('b','',d.name.replaceAll('+',' ')));
      for(const m of d.matches){
        const quote=el('blockquote');
        for(const part of m.quote.split(/(\d{1,2}:\d{2}|\d{1,2}시(?:\s*\d{1,2}분)?)/g)){
@@ -275,9 +275,11 @@ function render(force=false){
  const compact=s=>s.replace(/\s/g,'').toLowerCase();
  const matches=n=>compact([n.org,n.title,n.room].join(' ')).includes(compact(query));
  const inDay=n=>!pickDay||n.deadline===pickDay;
- const sections=active==='star'?[...groups,'closed'].map(t=>[t,a[t].filter(n=>stars.has(keyOf(n))&&matches(n))]):(active==='all'?groups:active==='past'?['closed','archive']:[active]).map(t=>[t,a[t].filter(n=>matches(n)&&inDay(n))]);
+ const calList=document.documentElement.dataset.view==='cal'&&!pickDay;
+ let sections=active==='star'?[...groups,'closed'].map(t=>[t,a[t].filter(n=>stars.has(keyOf(n))&&matches(n))]):(active==='all'?groups:active==='past'?['closed','archive']:[active]).map(t=>[t,a[t].filter(n=>matches(n)&&inDay(n))]);
+ if(calList)sections=sections.filter(([t])=>t==='open');
  const count=sections.reduce((v,[,arr])=>v+arr.length,0);
- summary.replaceChildren(el('b','',(pickDay&&active==='all'?pretty(pickDay)+' 마감 공고':active==='all'?'지금 신청할 수 있는 공고':names[active])+' '+count+'건'),el('span','','한국 시간 기준'));
+ summary.replaceChildren(el('b','',(pickDay&&active==='all'?pretty(pickDay)+' 마감 공고':calList?'다가오는 마감':active==='all'?'지금 신청할 수 있는 공고':names[active])+' '+count+'건'),el('span','','한국 시간 기준'));
  if(pickDay&&active==='all'){const clear=el('button','clearDay','날짜 선택 해제 ×');clear.onclick=()=>{pickDay='';render(true)};summary.append(clear)}
  items.replaceChildren();
  let leftToShow=size;
@@ -317,7 +319,7 @@ function status(){
  const list=data.notices;
  const counts=[...new Set(list.map(n=>n.board))].map(k=>k+' '+list.filter(n=>n.board===k).length+'건');
  $('#updated').textContent=stamp(data.fetchedAt).slice(5)+' 업데이트 · 매일 오전 6시 자동';
- $('#breakdown').replaceChildren(el('b','','모은 글 '+list.length+'건'),el('p','counts',counts.join(' · ')),el('p','',local?'진흥원 다중 검색과 기업마당, 기관 공개 목록을 대조합니다. 기관 요청은 2초 간격이며, 10분 안에 다시 누르면 직전 수집본을 사용합니다.':'매일 오전 6시에 자동으로 모은 자료예요. "새로 불러오기"는 가장 최근 수집본을 다시 읽어요.'),link(url,'공개 데이터 확인','proof'));
+ $('#breakdown').replaceChildren(el('b','','모은 글 '+list.length+'건'),el('p','counts',counts.join(' · ')),el('p','',local?'진흥원 다중 검색과 기업마당, 기관 공개 목록을 대조합니다. 기관 요청은 2초 간격이며, 10분 안에 다시 누르면 직전 수집본을 사용합니다.':'매일 오전 6시에 자동으로 모은 자료예요.'),link(url,'공개 데이터 확인','proof'));
  const reports=el('div','reports');
  const docs=list.flatMap(n=>n.docs||[]);
  for(const [name,value] of [['같은 공고 합침',(data.source.joins||[]).length+'건'],['K-Startup 공식 자료',data.source.kstartup?(data.source.kstartup.reused?data.source.kstartup.reused+'건(지난 수집본)':data.source.kstartup.kept+'건'):'없음'],['첨부 공고문 읽음',docs.filter(d=>d.matches.length).length+' / '+docs.length+'건']]){
