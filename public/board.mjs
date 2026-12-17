@@ -14,7 +14,70 @@ function link(url,text,cls){
 const names={all:'모집 공고',open:'기한 있음',rolling:'상시 모집',unknown:'확인 필요',upcoming:'접수 예정',closed:'마감됨',archive:'지난 글'};
 const stamp=t=>new Date(+new Date(t)+32400000).toISOString().slice(0,16).replace('T',' ').replaceAll('-','.');
 const pretty=d=>Number(d.slice(5,7))+'월 '+Number(d.slice(8))+'일';
-let data,active='all',query='',size=10,lastKey='',lastDay='';
+let data,active='all',query='',size=10,lastKey='',lastDay='',pickDay='',month='';
+names.star='관심 공고';
+const keyOf=n=>n.id+'-'+(n.room||'');
+const stars=new Set((()=>{try{return JSON.parse(localStorage.getItem('stars')||'[]')}catch{return []}})());
+const go=t=>(typeof t==='string'?document.querySelector(t):t)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const toast=document.querySelector('#toast');let toastTimer;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('on'),2800)};
+// 왼쪽 메뉴: 준비 중인 버튼은 없는 기능을 있는 척하지 않고 안내만 한다
+const soon={alarm:'마감 알림은 다음 단계에서 만들어요. 지금은 마감 달력의 "내 캘린더에 넣기"로 미리 알림을 받을 수 있어요.',fit:'공고마다 자격 조건 표기가 달라서, 정확히 거를 수 있게 되면 열게요.',docs:'공고 원문에서 자주 요구하는 서류를 출처와 함께 모으는 중이에요.'};
+for(const b of document.querySelectorAll('#side [data-go]'))b.onclick=()=>{
+ const g=b.dataset.go;
+ if(g==='talk')return;
+ if(soon[g])return say(soon[g]);
+ for(const x of document.querySelectorAll('#side [aria-current]'))x.removeAttribute('aria-current');
+ if(g!=='guide')b.setAttribute('aria-current','true');
+ if(g==='home'){active='all';pickDay='';size=10;render(true);scrollTo({top:0,behavior:'smooth'})}
+ else if(g==='cal')go('#cal');
+ else if(g==='map'){if(document.querySelector('#atlas').hidden)say('지도를 불러오지 못했어요. 목록에서 위치를 확인하세요.');else go('#atlas')}
+ else if(g==='rolling'||g==='star'){active=g;pickDay='';size=10;render(true);go('#feed')}
+ else if(g==='orgs'){document.querySelector('#breakdown').hidden=false;document.querySelector('#origin').setAttribute('aria-expanded','true');go('.sync')}
+ else if(g==='guide')document.querySelector('#manual').showModal();
+};
+// 마감일을 휴대폰·구글 캘린더에 넣는 파일(.ics). 하루 전 알림 포함
+function exportIcs(list){
+ const esc=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const ymd=s=>s.replaceAll('-','');
+ const after=s=>new Date(Date.parse(s)+86400000).toISOString().slice(0,10);
+ const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const ev=list.filter(n=>n.deadline).map(n=>['BEGIN:VEVENT','UID:'+keyOf(n)+'@ipjuhaetsyu','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+ymd(n.deadline),'DTEND;VALUE=DATE:'+ymd(after(n.deadline)),'SUMMARY:'+esc('[마감'+(n.endTime?' '+n.endTime:'')+'] '+n.title),'DESCRIPTION:'+esc((n.org||n.board)+' · 접수기간 '+(n.applyPeriod||'원문 확인')+' · 접수 전 원문을 꼭 확인하세요'),'URL:'+n.url,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc('내일 마감 · '+n.title),'END:VALARM','END:VEVENT'].join('\r\n'));
+ if(!ev.length)return say('넣을 마감 일정이 없어요.');
+ const file=new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ipjuhaetsyu//KO\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:입주했슈 마감\r\n'+ev.join('\r\n')+'\r\nEND:VCALENDAR\r\n'],{type:'text/calendar'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download='입주했슈-마감일정.ics';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+ say('마감 '+ev.length+'건을 캘린더 파일로 받았어요. 파일을 열면 내 캘린더에 들어가요.');
+}
+function calendar(a,day){
+ if(!month)month=day.slice(0,7);
+ const marks={};for(const n of a.open)(marks[n.deadline]??=[]).push(n);
+ const [y,m]=month.split('-').map(Number);
+ const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),days=new Date(Date.UTC(y,m,0)).getUTCDate();
+ const shift=d=>{month=new Date(Date.UTC(y,m-1+d,1)).toISOString().slice(0,7);calendar(a,day)};
+ const arrow=(label,ico,d)=>{const b=el('button','calNav');b.setAttribute('aria-label',label);b.style.setProperty('--ico','url(./art/icons/'+ico+'.svg)');b.onclick=()=>shift(d);return b};
+ const ics=el('button','ics','내 캘린더에 넣기');ics.onclick=()=>exportIcs(a.open);
+ const head=el('div','calHead'),title=el('div','calTitle');
+ title.append(el('small','','마감 달력'),el('h2','',y+'년 '+m+'월'));
+ const arrows=el('div','calArrows');arrows.append(arrow('이전 달','chevron-left',-1),arrow('다음 달','chevron-right',1));
+ head.append(title,arrows,ics);
+ const grid=el('div','calGrid');
+ for(const w of '일월화수목금토')grid.append(el('b','dow',w));
+ for(let i=0;i<first;i++)grid.append(el('span'));
+ for(let d=1;d<=days;d++){
+   const date=month+'-'+String(d).padStart(2,'0'),list=marks[date]||[];
+   const dd=list[0]?.dday;
+   const c=el('button','day'+(date===day?' today':'')+(date<day?' past':'')+(list.length?(dd===0?' d0':dd<=7?' d7':' dl'):'')+(date===pickDay?' picked':''));
+   c.append(el('span','num',d));
+   if(list.length){c.append(el('span','cnt',list.length+'건'));c.onclick=()=>{pickDay=pickDay===date?'':date;active='all';size=10;render(true);if(pickDay)go('#feed')}}
+   else c.disabled=true;
+   c.setAttribute('aria-label',m+'월 '+d+'일'+(list.length?' 마감 '+list.length+'건':''));
+   if(date===pickDay)c.setAttribute('aria-pressed','true');
+   grid.append(c);
+ }
+ const note=el('p','calNote');
+ note.append(el('i','k0','오늘'),el('i','k7','7일 안'),el('i','kl','그 뒤'),el('span','','날짜를 누르면 그날 마감 공고만 보여요 · 상시 모집 '+a.rolling.length+'곳은 마감일이 없어 달력에 없어요'));
+ document.querySelector('#cal').replaceChildren(head,grid,note);
+}
 const feed=$('#feed'), warn=el('div','warn'), bar=el('div','bar'), nav=el('nav'), search=el('input');
 nav.setAttribute('aria-label','모집 상태');
 search.type='search';search.placeholder='기관명, 공간명 검색';search.setAttribute('aria-label',search.placeholder);
@@ -125,6 +188,11 @@ function card(n){
    tools.append(focus);
  }
  tools.append(link(n.url,'원문','out'));
+ const star=el('button','detail ghost starBtn');
+ const mark=()=>{const on=stars.has(keyOf(n));star.textContent=on?'★ 관심':'☆ 관심';star.setAttribute('aria-pressed',String(on));star.setAttribute('aria-label',(on?'관심 공고에서 빼기 · ':'관심 공고에 담기 · ')+n.title)};
+ mark();
+ star.onclick=()=>{const k=keyOf(n);stars.has(k)?stars.delete(k):stars.add(k);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}mark();say(stars.has(k)?'관심 공고에 담았어요. 왼쪽 메뉴에서 모아 볼 수 있어요.':'관심 공고에서 뺐어요.');if(active==='star')render(true)};
+ tools.append(star);
  mid.append(tools);
  article.append(date,mid);
  article.dataset.id=n.id+'-'+(n.room||'');
@@ -164,6 +232,7 @@ function render(force=false){
  const tabs=['all','open','rolling','unknown',...(a.upcoming.length||active==='upcoming'?['upcoming']:[]), 'closed','archive'];
  const groupCount=groups.reduce((v,t)=>v+a[t].length,0);
  stats(a);
+ calendar(a,day);
  select.replaceChildren(...tabs.map(t=>new Option((t==='all'?'전체':names[t])+' '+(t==='all'?groupCount:a[t].length)+'건',t,false,active===t)));
  const left=nav.scrollLeft;
  nav.replaceChildren(...tabs.map(t=>{
@@ -177,9 +246,11 @@ function render(force=false){
  nav.scrollLeft=left;
  const compact=s=>s.replace(/\s/g,'').toLowerCase();
  const matches=n=>compact([n.org,n.title,n.room].join(' ')).includes(compact(query));
- const sections=(active==='all'?groups:[active]).map(t=>[t,a[t].filter(matches)]);
+ const inDay=n=>!pickDay||n.deadline===pickDay;
+ const sections=active==='star'?[...groups,'closed'].map(t=>[t,a[t].filter(n=>stars.has(keyOf(n))&&matches(n))]):(active==='all'?groups:[active]).map(t=>[t,a[t].filter(n=>matches(n)&&inDay(n))]);
  const count=sections.reduce((v,[,arr])=>v+arr.length,0);
- summary.replaceChildren(el('b','',(active==='all'?'지금 신청할 수 있는 공고':names[active])+' '+count+'건'),el('span','','한국 시간 기준'));
+ summary.replaceChildren(el('b','',(pickDay&&active==='all'?pretty(pickDay)+' 마감 공고':active==='all'?'지금 신청할 수 있는 공고':names[active])+' '+count+'건'),el('span','','한국 시간 기준'));
+ if(pickDay&&active==='all'){const clear=el('button','clearDay','날짜 선택 해제 ×');clear.onclick=()=>{pickDay='';render(true)};summary.append(clear)}
  items.replaceChildren();
  let leftToShow=size;
  for(const [t,rows] of sections){
@@ -195,8 +266,8 @@ function render(force=false){
  }
  if(!count){
    const reset=el('button','out','전체 모집 공고 보기');
-   reset.onclick=()=>{active='all';search.value=query='';size=10;render(true)};
-   const art=el('img','emptyArt');art.src='./art/shared-workspace.svg';art.alt='';items.append(art,el('p','empty',query?'일치하는 공고가 없어요. 다른 검색어나 상태를 선택하세요.':'이 상태의 공고가 없어요.'),reset);
+   reset.onclick=()=>{active='all';pickDay='';search.value=query='';size=10;render(true)};
+   const art=el('img','emptyArt');art.src='./art/shared-workspace.svg';art.alt='';items.append(art,el('p','empty',active==='star'&&!query?'공고 카드의 ☆ 관심을 누르면 여기에 모여요.':query?'일치하는 공고가 없어요. 다른 검색어나 상태를 선택하세요.':'이 상태의 공고가 없어요.'),reset);
  }
  if(count>size){
    const more=el('button','more','더 보기  +'+Math.min(10,count-size));
