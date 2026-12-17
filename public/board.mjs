@@ -46,17 +46,20 @@ moreSheet.onclick=e=>{if(e.target===moreSheet)moreSheet.close()};
 const toTop=document.querySelector('#toTop');
 toTop.onclick=()=>scrollTo({top:0,behavior:reduce()?'auto':'smooth'});
 addEventListener('scroll',()=>{toTop.hidden=scrollY<900},{passive:true});
+// 메뉴 버튼 하나가 한 페이지: home(목록) · cal(달력) · map(지도) · list(상시·관심) · orgs(기관)
+const setView=v=>{document.documentElement.dataset.view=v;const c=document.querySelector('#cal');(v==='cal'?document.querySelector('#feed'):document.querySelector('#atlas')).before(c);scrollTo(0,0)};
+const menuOn=g=>{for(const x of document.querySelectorAll('#side [aria-current]'))x.removeAttribute('aria-current');document.querySelector('#side [data-go='+g+']').setAttribute('aria-current','true')};
+setView('home');
 const starCount=()=>{const b=document.querySelector('#side [data-go=star]');b.dataset.count=stars.size||''};
 for(const b of document.querySelectorAll('#side [data-go]'))b.onclick=()=>{
  const g=b.dataset.go;
  if(g==='talk')return;
  for(const x of document.querySelectorAll('#side [aria-current]'))x.removeAttribute('aria-current');
  if(g!=='guide')b.setAttribute('aria-current','true');
- if(g==='home'){active='all';pickDay='';size=10;morph(()=>render(true));scrollTo({top:0,behavior:'smooth'})}
- else if(g==='cal')go('#cal');
- else if(g==='map'){if(document.querySelector('#atlas').hidden)say('지도를 불러오지 못했어요. 목록에서 위치를 확인하세요.');else go('#atlas')}
- else if(g==='rolling'||g==='star'){active=g;pickDay='';size=10;morph(()=>render(true));go('#feed')}
- else if(g==='orgs'){document.querySelector('#breakdown').hidden=false;document.querySelector('#origin').setAttribute('aria-expanded','true');go('.sync')}
+ if(g==='home'||g==='rolling'||g==='star'){active=g==='home'?'all':g;pickDay='';size=10;morph(()=>{setView(g==='home'?'home':'list');render(true)})}
+ else if(g==='cal'){pickDay='';morph(()=>{setView('cal');render(true)})}
+ else if(g==='map'){if(document.querySelector('#atlas').hidden)say('지도를 불러오지 못했어요. 목록에서 위치를 확인하세요.');else morph(()=>setView('map'))}
+ else if(g==='orgs'){document.querySelector('#breakdown').hidden=false;document.querySelector('#origin').setAttribute('aria-expanded','true');morph(()=>setView('orgs'))}
  else if(g==='guide')document.querySelector('#manual').showModal();
 };
 // 마감일을 휴대폰·구글 캘린더에 넣는 파일(.ics). 하루 전 알림 포함
@@ -168,7 +171,7 @@ function inspect(n,lines){
  share.onclick=async()=>{const url=location.origin+location.pathname+'#n='+encodeURIComponent(keyOf(n));
    try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:n.title,text:(n.org||'')+' · '+badge(n),url});return}await navigator.clipboard.writeText(url);say('공고 링크를 복사했어요. 붙여 넣으면 이 공고가 바로 열려요.')}catch(e){if(e?.name!=='AbortError')say('링크를 복사하지 못했어요: '+url)}};
  const add=el('button','ghostBtn','캘린더에 넣기');add.onclick=()=>exportIcs([n]);add.disabled=!n.deadline;if(!n.deadline)add.title='마감일이 없는 공고예요';
- const spots=(mapUpdate?.locations(n.id)||[]).map(v=>{const b=el('button','ghostBtn',v.key<2?v.name+' 위치':'지도');b.onclick=()=>{panel.close();mapUpdate.focus(v.key)};return b});
+ const spots=(mapUpdate?.locations(n.id)||[]).map(v=>{const b=el('button','ghostBtn',v.key<2?v.name+' 위치':'지도');b.onclick=()=>{panel.close();setView('map');menuOn('map');mapUpdate.focus(v.key)};return b});
  bottom.append(share,add,...spots,link(n.url,'기관 원문 열기','out'));
  window.history.replaceState(null,'','#n='+encodeURIComponent(keyOf(n)));
  panel.replaceChildren(top,body,bottom);
@@ -233,7 +236,7 @@ function stats(a){
 }
 function render(force=false){
  const now=new Date(),day=kstDate(now),a=arrange(data.notices,now);
- lastDay=day;
+ lastDay=day;document.documentElement.toggleAttribute('data-day',!!pickDay);
  $('#today').textContent=pretty(day)+' ('+'일월화수목금토'[new Date(day).getUTCDay()]+')';
  const age=+now-Date.parse(data.fetchedAt);
  warn.textContent=[age>86400000?'마지막 수집 후 하루가 지났어요. 최신 일정은 원문을 확인하세요.':'',data.notices.some(n=>n.detailError)?'일부 상세 정보를 읽지 못했어요.':''].filter(Boolean).join(' ');
@@ -291,7 +294,7 @@ function render(force=false){
  }
  if(!count){
    const reset=el('button','out','전체 모집 공고 보기');
-   reset.onclick=()=>{active='all';pickDay='';search.value=query='';size=10;render(true)};
+   reset.onclick=()=>{active='all';pickDay='';search.value=query='';size=10;setView('home');menuOn('home');render(true)};
    const art=el('img','emptyArt');art.src='./art/shared-workspace.svg';art.alt='';items.append(art,el('p','empty',active==='star'&&!query?'공고 카드의 ☆ 관심을 누르면 여기에 모여요.':query?'일치하는 공고가 없어요. 다른 검색어나 상태를 선택하세요.':'이 상태의 공고가 없어요.'),reset);
  }
  if(count>size){

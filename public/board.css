@@ -472,3 +472,15 @@ html:not([data-local=yes]) #refresh{display:none}
 #more li b{font-size:14px}#more li span{font-size:12.5px;color:var(--sub)}
 .moreClose{width:100%;height:48px;margin-top:12px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
 @media (max-width:680px){#feed article .date{padding-right:40px}.starBtn{top:10px;right:8px}#feed article .body{padding-right:0}.drawerFoot .ghostBtn{white-space:nowrap;padding:0 10px;font-size:13.5px}}
+/* ── 메뉴 버튼 하나 = 한 페이지 ── */
+html[data-view=home] :is(#cal,#atlas),
+html[data-view=cal] :is(.intro,.sync,#breakdown,#atlas,#feed .bar),
+html[data-view=cal]:not([data-day]) #feed,
+html[data-view=map] :is(.intro,.sync,#breakdown,#feed,#cal),
+html[data-view=list] :is(.intro,.sync,#breakdown,#cal,#atlas),
+html[data-view=orgs] :is(.intro,#feed,#cal,#atlas){display:none}
+html:not([data-view=home]) main>:is(#cal,#atlas,#feed,.sync){margin-top:28px}
+html[data-view=orgs] #origin span{display:none}
+html[data-view=list] :is(#feed nav,.mobileFilter){display:none}
+html[data-view=list] #feed .bar input{flex:1;max-width:none}
+main{min-height:calc(100vh - 190px)}
