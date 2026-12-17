@@ -1,0 +1,6 @@
+# https://www.djbea.or.kr/robots.txt  status=200  final=https://www.djbea.or.kr/robots.txt  type=text/plain;charset=UTF-8
+
+Sitemap: https://www.djbea.or.kr/mps_sitemap.xml
+Sitemap: https://www.djbea.or.kr/eng_sitemap.xml
+Sitemap: https://www.djbea.or.kr/chn_sitemap.xml
+Sitemap: https://www.djbea.or.kr/jpn_sitemap.xml

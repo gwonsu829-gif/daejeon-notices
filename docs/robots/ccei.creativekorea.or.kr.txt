@@ -1,0 +1,4 @@
+# https://ccei.creativekorea.or.kr/robots.txt  status=200  final=https://ccei.creativekorea.or.kr/robots.txt  type=text/plain
+User-agent: *
+Disallow: /
+Allow: /$

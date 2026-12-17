@@ -1,0 +1,35 @@
+# 매일 한 번 공고를 다시 모아 화면을 새로 올린다.
+# 수집이나 시험이 실패하면 올리지 않으므로, 어제 올린 화면이 그대로 남는다.
+name: collect-and-deploy
+on:
+  schedule:
+    - cron: '0 21 * * *' # 매일 06:00 (한국 시간). 하루 1회, 요청 약 20번
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node collect.mjs
+      - run: node --test test.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4

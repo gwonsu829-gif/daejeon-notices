@@ -1,0 +1,9 @@
+# https://www.djtp.or.kr/robots.txt  status=200  final=https://www.djtp.or.kr/robots.txt  type=text/plain
+User-agent: Googlebot
+Disallow: /totalSearch
+
+User-agent: Yeti
+Disallow: /totalSearch
+
+User-agent: *
+Disallow: /
