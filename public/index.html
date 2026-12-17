@@ -12,17 +12,17 @@
 <p>찾기</p><button data-go="home" style="--ico:url(./art/icons/house.svg)">마감 임박</button><button data-go="cal" style="--ico:url(./art/icons/calendar-days.svg)">마감 달력</button><button data-go="map" style="--ico:url(./art/icons/map.svg)">지도로 보기</button><button data-go="rolling" style="--ico:url(./art/icons/building-2.svg)">상시 모집 공간</button>
 <p>내 것</p><button data-go="star" style="--ico:url(./art/icons/star.svg)">관심 공고</button>
 <p>도움</p><button data-go="orgs" style="--ico:url(./art/icons/landmark.svg)">기관 모아보기</button><button data-go="guide" style="--ico:url(./art/icons/circle-help.svg)">이용 안내</button><a data-go="talk" style="--ico:url(./art/icons/message-square.svg)" href="https://github.com/gwonsu829-gif/daejeon-notices/issues" target="_blank" rel="noopener">의견 보내기</a>
-<div id="soon"><button id="soonToggle" aria-expanded="false" aria-controls="soonList"><i></i><span>추가되면 좋을 기능</span><b>3</b></button><div id="soonList" class="soonList"><ul><li style="--ico:url(./art/icons/bell.svg)"><b>마감 알림 자동화</b><span>피클·뮤즈·클로드 듀엣·닷 같은 AI 에이전트가 매일 아침 공개 자료를 읽고 D-3·당일에 알려 줘요</span></li><li style="--ico:url(./art/icons/target.svg)"><b>나에게 맞는 공간</b><span>업력·업종·인원으로 신청 가능한 곳만 걸러요</span></li><li style="--ico:url(./art/icons/clipboard-list.svg)"><b>입주 신청 준비물</b><span>공고마다 요구하는 서류를 한 장으로 모아요</span></li></ul><p>지금은 마감 달력의 <b>내 캘린더에 넣기</b>로 하루 전 알림을 받을 수 있어요.</p></div></div>
-</aside><div id="toast" role="status"></div><button id="toTop" aria-label="맨 위로" hidden></button>
+<button id="moreBtn" style="--ico:url(./art/icons/ellipsis.svg)">더보기</button><div id="soon"><button id="soonToggle" aria-expanded="false" aria-controls="soonList"><i></i><span>추가되면 좋을 기능</span><b>3</b></button><div id="soonList" class="soonList"><ul><li style="--ico:url(./art/icons/bell.svg)"><b>마감 알림 자동화</b><span>피클·뮤즈·클로드 듀엣·닷 같은 AI 에이전트가 매일 아침 공개 자료를 읽고 D-3·당일에 알려 줘요</span></li><li style="--ico:url(./art/icons/target.svg)"><b>나에게 맞는 공간</b><span>업력·업종·인원으로 신청 가능한 곳만 걸러요</span></li><li style="--ico:url(./art/icons/clipboard-list.svg)"><b>입주 신청 준비물</b><span>공고마다 요구하는 서류를 한 장으로 모아요</span></li></ul><p>지금은 마감 달력의 <b>내 캘린더에 넣기</b>로 하루 전 알림을 받을 수 있어요.</p></div></div>
+</aside><div id="toast" role="status"></div><button id="toTop" aria-label="맨 위로" hidden></button><dialog id="more" aria-label="더보기"></dialog>
 <header><div class="wrap top"><a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="">입주했슈</a><div class="info"><time id="today"></time><button id="guide">이용 안내 <span>?</span></button></div></div></header>
 <main class="wrap">
 
 <section class="intro"><div class="hero"><div class="heroText"><p class="eyebrow">대전 · 창업공간 입주 모집</p><h1>마감 전에,<br>빈자리를 먼저 찾아요</h1><p class="lead">흩어진 입주 공고를 한곳에 모아 <b>접수 마감이 가까운 순서</b>로 보여 드려요.</p></div><img class="heroArt" src="./art/building.svg" alt="" width="1010" height="771"></div><div id="stats"></div></section>
-<section id="cal" aria-label="마감 달력" tabindex="-1"></section>
 <section class="sync"><div><button id="origin" aria-expanded="false" aria-controls="breakdown">공고 출처 <span>⌄</span></button><span id="updated"></span></div>
 <button id="refresh" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span>새로 불러오기</span></button></section>
 <div id="breakdown" hidden></div><div id="message" role="status"></div>
 <div id="feed" tabindex="-1"><p role="status">공고를 불러오고 있어요…</p><div class="placeholder"></div></div>
+<section id="cal" aria-label="마감 달력" tabindex="-1"></section>
 <section id="atlas" hidden aria-label="대전 입주 공간 지도">
 <div class="mapView">
 <canvas aria-label="건물 모형. 좌우로 드래그해 회전하세요."></canvas>

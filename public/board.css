@@ -412,3 +412,63 @@ nav{background:#e9eeeb}
 .day{background:#f4f7f5}
 .ghostBtn:hover:not(:disabled){background:#f1f5f3}
 .intro:before{opacity:.28}
+/* ── 검수 반영 ── */
+/* ⑦ 상세 창 원문 버튼 잘림 */
+.drawerFoot .out{padding:0 20px;white-space:nowrap}
+@media (max-width:520px){.drawerFoot .out{flex:1 0 100%;margin-left:0}.drawerFoot .ghostBtn{flex:1}}
+/* ⑧ 휴대폰에선 '맨 위로' 대신 아래 메뉴의 '마감 임박'이 맨 위로 보냄 */
+@media (max-width:1179px){#toTop{display:none}}
+/* ⑨ PC에선 이용 안내가 메뉴에 있으니 머리글 것은 숨김 */
+@media (min-width:1180px){header .info #guide{display:none}}
+/* ⑩ 색 설명 점을 실제 칸 글자색과 맞춤 */
+.k0:before{background:var(--red)}.k7:before{background:#f59e0b}.kl:before{background:var(--green)}
+/* ① 첫 화면을 낮게: 목록이 바로 보이게 */
+.intro{padding:30px 36px 26px}
+.intro h1{font-size:clamp(28px,3.6vw,40px);margin:10px 0}
+.heroArt{max-height:190px}
+#stats{margin-top:20px}
+.stat{padding:14px 18px}
+@media (max-width:760px){.heroArt{display:none}.intro h1{font-size:28px}}
+@media (max-width:680px){.intro{padding:20px 18px 18px}.lead{font-size:15px}}
+/* ⑥ 출처 줄을 작게 */
+html:not([data-local=yes]) #refresh{display:none}
+.sync{margin-top:18px;padding:6px 2px;border:0;font-size:13px}
+/* ③ 카드: 전체가 버튼, 별은 오른쪽 위 */
+#feed article{position:relative;cursor:pointer}
+#feed article:hover{border-color:#cfe3d6;box-shadow:0 10px 30px -12px #0d1a1229}
+#feed article:hover .subject{color:var(--deep)}
+.go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--deep);transition:transform .4s var(--spring)}
+#feed article:hover .go{transform:translateX(4px)}
+.starBtn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;font-size:20px;line-height:1;color:#a8b3ad;transition:transform .45s var(--spring),color .2s,background .2s}
+.starBtn:hover{background:var(--soft);color:#b45309}
+.starBtn[aria-pressed=true]{color:#f59e0b}
+.starBtn:active{transform:scale(.8)}
+#feed article .body{padding-right:36px}
+/* ② 달력 접기 버튼 */
+.calWhole{height:36px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700}
+.calWhole:hover{background:#f1f5f3}
+#cal{margin-top:40px}
+/* ⑤ 휴대폰 아래 메뉴 5개 + 더보기 */
+#moreBtn{display:none}
+@media (max-width:1179px){
+ #side [data-go=rolling],#side [data-go=orgs],#side [data-go=guide],#side [data-go=talk],#soon{display:none}
+ #side{justify-content:space-around;overflow:visible}
+ #side [data-go],#moreBtn{flex:1;min-width:0}
+ #moreBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:12px;font-size:11px;font-weight:600;color:var(--sub)}
+ #moreBtn:before{content:'';width:18px;height:18px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+}
+#more{margin:auto auto 0;width:100%;max-width:520px;border:0;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));background:#fff}
+#more::backdrop{background:#0d1a1259;backdrop-filter:blur(3px)}
+#more[open]{animation:sheet .5s var(--spring)}
+@keyframes sheet{from{transform:translateY(40%);opacity:.4}}
+#more h2{margin:0 4px 10px;font-size:18px}
+#more h3{margin:18px 4px 6px;font-size:13px;color:var(--faint)}
+.moreList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.moreList button{display:flex;align-items:center;gap:9px;height:52px;padding:0 14px;border-radius:14px;background:#f4f7f5;font-weight:700;font-size:14px;text-align:left}
+.moreList button:before{content:'';width:18px;height:18px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+#more ul{list-style:none;margin:0;padding:0}
+#more li{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;padding:10px 6px}
+#more li:before{content:'';grid-row:span 2;width:18px;height:18px;background:var(--green);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+#more li b{font-size:14px}#more li span{font-size:12.5px;color:var(--sub)}
+.moreClose{width:100%;height:48px;margin-top:12px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
+@media (max-width:680px){#feed article .date{padding-right:40px}.starBtn{top:10px;right:8px}#feed article .body{padding-right:0}.drawerFoot .ghostBtn{white-space:nowrap;padding:0 10px;font-size:13.5px}}
