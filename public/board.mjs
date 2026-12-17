@@ -14,6 +14,9 @@ function link(url,text,cls){
 const names={all:'모집 공고',open:'마감 정해짐',rolling:'상시 모집',unknown:'확인 필요',upcoming:'접수 예정',closed:'마감됨',archive:'지난 글',past:'지난 공고'};
 const stamp=t=>new Date(+new Date(t)+32400000).toISOString().slice(0,16).replace('T',' ').replaceAll('-','.');
 const pretty=d=>Number(d.slice(5,7))+'월 '+Number(d.slice(8))+'일';
+const clock=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(m?' '+m+'분':'')};
+const plain=p=>(p||'').replace(/(\d{4})-(\d{2})-(\d{2})/g,(_,y,m,d)=>+m+'월 '+ +d+'일');
+let lastA;
 let data,active='all',query='',size=10,lastKey='',lastDay='',pickDay='',month='',calFull=false;
 names.star='관심 공고';
 const keyOf=n=>n.id+'-'+(n.room||'');
@@ -37,7 +40,7 @@ document.addEventListener('keydown',e=>{
 const moreSheet=document.querySelector('#more');
 document.querySelector('#moreBtn').onclick=()=>{
  const list=el('div','moreList');
- for(const g of ['rolling','orgs','guide','talk']){const src=document.querySelector('#side [data-go='+g+']');const b=el('button','',src.textContent);b.style.cssText=src.style.cssText;b.onclick=()=>{moreSheet.close();src.click()};list.append(b)}
+ for(const g of ['map','orgs','guide','talk']){const src=document.querySelector('#side [data-go='+g+']');const b=el('button','',src.textContent);b.style.cssText=src.style.cssText;b.onclick=()=>{moreSheet.close();src.click()};list.append(b)}
  const close=el('button','moreClose','닫기');close.onclick=()=>moreSheet.close();
  moreSheet.replaceChildren(el('h2','','더보기'),list,el('h3','','추가되면 좋을 기능'),document.querySelector('#soonList ul').cloneNode(true),close);
  moreSheet.showModal();
@@ -46,6 +49,7 @@ moreSheet.onclick=e=>{if(e.target===moreSheet)moreSheet.close()};
 const toTop=document.querySelector('#toTop');
 toTop.onclick=()=>scrollTo({top:0,behavior:reduce()?'auto':'smooth'});
 addEventListener('scroll',()=>{toTop.hidden=scrollY<900},{passive:true});
+const toggleStar=n=>{const k=keyOf(n);stars.has(k)?stars.delete(k):stars.add(k);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}starCount();if(lastA)greet(lastA);say(stars.has(k)?'관심 공고에 담았어요. 마감이 다가오면 홈 맨 위에서 먼저 알려 드려요.':'관심 공고에서 뺐어요.')};
 const starCount=()=>{const b=document.querySelector('#side [data-go=star]');b.dataset.count=stars.size||''};
 for(const b of document.querySelectorAll('#side [data-go]'))b.onclick=()=>{
  const g=b.dataset.go;
@@ -126,51 +130,66 @@ function remaining(n){
  const minutes=Math.ceil((Date.parse(n.deadline+'T'+n.endTime+':00+09:00')-Date.now())/60000);
  return minutes>0?(minutes>=60?Math.floor(minutes/60)+'시간 ':'')+(minutes%60||minutes<60?minutes%60+'분 ':'')+'남음':'마감';
 }
+// 상세 맨 위 큰 문장과 그 아래 한 줄: "언제까지인가"를 사람 말로
+function whenText(n){
+ const t=n.endTime?' '+clock(n.endTime)+'에':'';
+ if(n.bucket==='open')return n.dday===0?['오늘'+t+' 마감돼요',n.endTime?remaining(n).replace('남음','남았어요'):'마감 시간은 공고에 없었어요. 기관에 확인해 보세요']:[pretty(n.deadline)+(t||'에')+' 마감돼요',n.dday+'일 남았어요'+(n.endTime?'':' · 마감 시간은 기관에 확인해 보세요')];
+ if(n.bucket==='rolling')return ['상시 모집 · 언제든 신청할 수 있어요','빈자리가 있는지는 기관에 먼저 확인해 보세요'];
+ if(n.bucket==='upcoming')return [(n.start?pretty(n.start)+'에':'곧')+' 접수를 시작해요',''];
+ if(n.bucket==='closed')return ['마감됐어요',n.deadline?pretty(n.deadline)+'에 접수가 끝났어요':''];
+ if(n.bucket==='archive')return ['오래된 글이에요','게시 기간이 지났고 접수일은 확인하지 못했어요'];
+ return ['마감일을 기관에 물어봐야 해요',n.flags?.[0]||''];
+}
 function inspect(n,lines){
  const close=el('button','close','닫기');close.onclick=()=>panel.close();
- const top=el('div','drawerTop');top.append(el('b','','공고 자세히'),close);
+ const top=el('div','drawerTop');top.append(el('b','',n.org||n.board),close);
  const h=el('h2','',n.title);h.id='panelTitle';
  const body=el('div','drawerBody');
- const head=el('div','org',n.org||n.board);
- if(n.room)head.append(el('b','unit',n.room));
- body.append(head,h);
+ if(n.room)body.append(el('b','unit',n.room));
+ const [big,sub]=whenText(n);
+ body.append(h,el('p','bigWhen'+(n.bucket==='open'&&n.dday===0?' hot':''),big));
+ if(sub)body.append(el('p','subWhen',sub));
+ const acts=el('div','acts');
+ const star=el('button','act');
+ const mark=()=>{const on=stars.has(keyOf(n));star.textContent=on?'★ 관심 담음':'☆ 관심';star.setAttribute('aria-pressed',String(on))};
+ mark();star.onclick=()=>{toggleStar(n);mark();render(true)};
+ const add=el('button','act','캘린더에 넣기');add.onclick=()=>exportIcs([n]);add.disabled=!n.deadline;if(!n.deadline)add.title='마감일이 없는 공고예요';
+ const share=el('button','act','공유');
+ share.onclick=async()=>{const url=location.origin+location.pathname+'#n='+encodeURIComponent(keyOf(n));
+   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:n.title,text:(n.org||'')+' · '+big,url});return}await navigator.clipboard.writeText(url);say('공고 링크를 복사했어요. 붙여 넣으면 이 공고가 바로 열려요.')}catch(e){if(e?.name!=='AbortError')say('링크를 복사하지 못했어요: '+url)}};
+ const spots=(mapUpdate?.locations(n.id)||[]).map(v=>{const b=el('button','act',v.key<2?v.name+' 지도':'지도에서 보기');b.onclick=()=>{panel.close();mapUpdate.focus(v.key)};return b});
+ acts.append(star,add,share,...spots);body.append(acts);
  const facts=el('dl','facts');
  const fact=(k,v)=>{if(v){const d=el('div');d.append(el('dt','',k),el('dd','',v));facts.append(d)}};
- fact('판정',badge(n)+(n.deadline?' · '+pretty(n.deadline)+' '+(n.endTime||'시각 미확인'):''));
- fact('접수기간',n.applyPeriod);fact('게시기간',n.postPeriod);
- fact('위치',(n.geo||[]).map(a=>a.address).join(' / '));
- body.append(facts);
- if(n.preview){body.append(el('h3','','원문 미리보기'),el('div','previewText',n.preview),el('p','hint','원문 일부를 옮겼어요. 메일·전화·담당자는 가렸어요.'))}
- if(n.docs?.length){
-   body.append(el('h3','','첨부 공고문'));
-   for(const d of n.docs){
-     const doc=el('section','paper');
-     doc.append(el('b','',d.name));
-     for(const m of d.matches){
-       const quote=el('blockquote');
-       for(const part of m.quote.split(/(\d{1,2}:\d{2}|\d{1,2}시(?:\s*\d{1,2}분)?)/g)){
-         quote.append(n.endTime && part===n.endTime ? el('mark','',part) : part);
-       }
-       doc.append(quote);
+ fact('어디인가요',(n.geo||[]).map(a=>a.address).join(' / '));
+ fact('언제까지인가요',plain(n.applyPeriod));
+ fact('어떻게 신청하나요',n.manual||n.id==='ks-179966'&&n.documentFixed?'이메일 접수 · 서구 거주 청년 대상':'');
+ fact('공고가 올라온 기간',plain(n.postPeriod));
+ if(facts.children.length)body.append(facts);
+ const fold=(title,open)=>{const d=el('details','fold');d.open=open;d.append(el('summary','',title));body.append(d);return d};
+ if(n.preview)fold('공고문 미리보기',true).append(el('div','previewText',n.preview),el('p','hint','공고 앞부분만 옮겼어요. 메일·전화·담당자 이름은 가렸어요.'));
+ const proof=fold('마감일을 이렇게 확인했어요 · 첨부 공고문 '+(n.docs?.length?n.docs.length+'개':'없음'),false);
+ for(const d of n.docs||[]){
+   const doc=el('section','paper');
+   doc.append(el('b','',d.name));
+   for(const m of d.matches){
+     const quote=el('blockquote');
+     for(const part of m.quote.split(/(\d{1,2}:\d{2}|\d{1,2}시(?:\s*\d{1,2}분)?)/g)){
+       quote.append(n.endTime && part===n.endTime ? el('mark','',part) : part);
      }
-     doc.append(el('small','',d.matches.length?'문서에서 찾은 문구 · '+d.format:d.status+' · 기관 원문에서 확인하세요.'));
-     body.append(doc);
+     doc.append(quote);
    }
-   if(n.id==='ks-179966')body.append(link(n.proof||n.url,'기업마당 첨부 원문 확인','proof'));
- }else body.append(el('h3','','첨부 공고문'),el('p','hint','따로 읽은 첨부파일이 없어요.'));
- body.append(el('h3','','확인한 근거'),lines.cloneNode(true));
- body.append(el('h3','','접수기간 변경 기록'));
- const history=(data.history||[]).filter(h=>h.id===n.id);
- for(const row of history)body.append(el('p','hint',stamp(row.at)+' · '+row.kind+' · '+(row.from||'미등록')+' → '+(row.to||'기간 미상')));
- if(!history.length)body.append(el('p','hint','기록을 시작한 뒤 바뀐 적이 없어요.'));
+   doc.append(el('small','',d.matches.length?'문서에서 찾은 문구 · '+d.format:d.status+' · 기관 원문에서 확인하세요.'));
+   proof.append(doc);
+ }
+ if(n.docs?.length&&n.id==='ks-179966')proof.append(link(n.proof||n.url,'기업마당 첨부 원문 확인','proof'));
+ proof.append(lines.cloneNode(true));
+ const changed=(data.history||[]).filter(h=>h.id===n.id);
+ for(const row of changed)proof.append(el('p','hint',stamp(row.at)+' · '+row.kind+' · '+(row.from||'미등록')+' → '+(row.to||'기간 미상')));
+ if(!changed.length)proof.append(el('p','hint','기록을 시작한 뒤 접수기간이 바뀐 적은 없어요.'));
  const bottom=el('div','drawerFoot');
- const share=el('button','ghostBtn','공유');
- share.onclick=async()=>{const url=location.origin+location.pathname+'#n='+encodeURIComponent(keyOf(n));
-   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:n.title,text:(n.org||'')+' · '+badge(n),url});return}await navigator.clipboard.writeText(url);say('공고 링크를 복사했어요. 붙여 넣으면 이 공고가 바로 열려요.')}catch(e){if(e?.name!=='AbortError')say('링크를 복사하지 못했어요: '+url)}};
- const add=el('button','ghostBtn','캘린더에 넣기');add.onclick=()=>exportIcs([n]);add.disabled=!n.deadline;if(!n.deadline)add.title='마감일이 없는 공고예요';
- const spots=(mapUpdate?.locations(n.id)||[]).map(v=>{const b=el('button','ghostBtn',v.key<2?v.name+' 위치':'지도');b.onclick=()=>{panel.close();mapUpdate.focus(v.key)};return b});
- bottom.append(share,add,...spots,link(n.url,'기관 원문 열기','out'));
- window.history.replaceState(null,'','#n='+encodeURIComponent(keyOf(n)));
+ bottom.append(link(n.url,['closed','archive'].includes(n.bucket)?'원문 보기':'원문 보고 신청하기','out'));
+ history.replaceState(null,'','#n='+encodeURIComponent(keyOf(n)));
  panel.replaceChildren(top,body,bottom);
  document.body.classList.add('reading');
  panel.showModal();panel.scrollTop=0;close.focus();
@@ -178,15 +197,15 @@ function inspect(n,lines){
 function card(n){
  const hot=n.bucket==='open'&&n.dday===0,soon=n.bucket==='open'&&n.dday<=7;
  const article=el('article',hot?'hot':soon?'soon':'');
- const date=el('div','date');
- date.append(el('b','pill',badge(n)));
- if(['open','upcoming','closed','unknown'].includes(n.bucket)&&n.deadline){
-   const d=n.bucket==='upcoming'?n.start:n.deadline;
-   const t=n.bucket==='upcoming'?n.startTime:n.endTime;
-   date.append(el('strong','',hot&&t?t:pretty(d)),el('small','',hot?pretty(d):(d.slice(0,4)===lastDay.slice(0,4)?'':d.slice(0,4)+'년 · ')+(t?t+(n.bucket==='upcoming'?' 시작':' 마감'):'시각 미확인')));
- }else date.append(el('strong','',n.bucket==='rolling'?'수시':'—'),el('small','',n.bucket==='rolling'?'공실 문의':n.bucket==='archive'?'지난 게시글':'원문 확인'));
- if(hot&&n.endTime){const tick=el('small','countdown',remaining(n));tick.dataset.end=n.deadline+'T'+n.endTime;date.append(tick)}
- const mid=el('div','body');
+ const date=el('div','when');
+ if(n.bucket==='open'&&n.deadline){
+   date.append(el('strong','',hot?(n.endTime?clock(n.endTime):'오늘'):n.dday+'일 뒤'));
+   if(hot&&n.endTime){const tick=el('small','countdown',remaining(n));tick.dataset.end=n.deadline+'T'+n.endTime;date.append(tick)}
+   else date.append(el('small','',hot?'시간 미확인':pretty(n.deadline)));
+ }else if(n.bucket==='upcoming'&&n.start)date.append(el('strong','',pretty(n.start)),el('small','','접수 시작'));
+ else if(n.bucket==='closed'&&n.deadline)date.append(el('strong','',pretty(n.deadline)),el('small','','마감됨'));
+ else date.append(el('strong','',{rolling:'언제든',unknown:'확인 필요',archive:'지난 글'}[n.bucket]||'—'));
+ const mid=el('div','what');
  const org=el('div','org',n.org||n.board);
  const latest=(data.history||[]).find(h=>h.id===n.id&&+new Date(data.fetchedAt)-Date.parse(h.at)<86400000);
  if(latest&&!n.verifiedOn)org.prepend(el('b','unit new',latest.kind));
@@ -208,17 +227,16 @@ function card(n){
  if(n.alsoPosted) lines.append(el('p','','같은 기관의 같은 공고 '+n.alsoPosted+'건을 하나로 묶었어요.'));
  if(n.docs?.length) lines.append(el('p','briefQuote',n.docs.map(d=>d.matches?.[0]?.quote||d.status).join(' / ')));
  lines.append(el('small','','출처 · '+n.board));
- mid.append(org,title);
- const note=n.verifiedOn?'수집이 막힌 기관이라 원문을 직접 확인했어요':n.locationWarning?'출처마다 위치가 달라요 · 원문 확인':n.manual||n.id==='ks-179966'&&n.documentFixed?'이메일 접수 · 서구 거주 청년 대상':n.bucket==='open'&&!n.endTime?'마감 시각은 기관에 확인하세요':n.bucket==='unknown'?n.flags[0]:'';
+ mid.append(title,org);
+ const note=n.verifiedOn?'수집이 막힌 기관이라 원문을 직접 확인했어요':n.locationWarning?'출처마다 위치가 달라요 · 원문 확인':n.manual||n.id==='ks-179966'&&n.documentFixed?'이메일 접수 · 서구 거주 청년 대상':n.bucket==='open'&&!n.endTime?'마감 시간은 아직 몰라요':n.bucket==='unknown'?n.flags[0]:'';
  if(note)mid.append(el('p','hint',note));
  open.onclick=()=>inspect(n,lines);
  article.onclick=e=>{if(!e.target.closest('button,a'))open.click()};
- mid.append(el('span','go',n.preview?'원문 미리보기 ›':'자세히 보기 ›'));
  const star=el('button','starBtn');
  const mark=()=>{const on=stars.has(keyOf(n));star.textContent=on?'★':'☆';star.setAttribute('aria-pressed',String(on));star.setAttribute('aria-label',(on?'관심 공고에서 빼기 · ':'관심 공고에 담기 · ')+n.title)};
  mark();
- star.onclick=()=>{const k=keyOf(n);stars.has(k)?stars.delete(k):stars.add(k);try{localStorage.setItem('stars',JSON.stringify([...stars]))}catch{}mark();starCount();say(stars.has(k)?'관심 공고에 담았어요. 왼쪽 메뉴에서 모아 볼 수 있어요.':'관심 공고에서 뺐어요.');if(active==='star')render(true)};
- article.append(date,mid,star);
+ star.onclick=()=>{toggleStar(n);mark();if(active==='star')render(true)};
+ article.append(date,mid,star,el('span','chev','›'));
  article.dataset.id=n.id+'-'+(n.room||'');
  return article;
 }
@@ -227,9 +245,16 @@ if($('#atlas'))import('./city.mjs').then(({createAtlas})=>{
  mapUpdate=createAtlas(n=>card(n).querySelector('.subject').click());
  if(data)render(true);
 }).catch(()=>{ $('#atlas').hidden=true });
-function stats(a){
- const tile=(cls,label,num,unit,to)=>{const b=el('button','stat '+cls);b.append(el('small','',label),el('strong','',num),el('span','',unit));b.onclick=()=>{active=to;size=10;render(true);feed.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};return b};
- $('#stats').replaceChildren(tile('today','오늘 마감',a.open.filter(n=>n.dday===0).length,'건','open'),tile('week','7일 안에 마감',a.open.filter(n=>n.dday<=7).length,'건','open'),tile('rolling','상시 모집',a.rolling.length,'곳','rolling'));
+// 홈 맨 위 문장: 지금 상황을 한 문장으로 답한다
+function greet(a){
+ const today=a.open.filter(n=>n.dday===0),week=a.open.filter(n=>n.dday<=7),mine=a.open.filter(n=>n.dday<=1&&stars.has(keyOf(n))),next=a.open.find(n=>n.dday>0);
+ const [big,small]=mine.length?['관심 공고 '+mine.length+'건이\n'+(mine[0].dday?'내일':'오늘'+(mine[0].endTime?' '+clock(mine[0].endTime)+'에':''))+' 마감돼요','놓치지 않게 먼저 확인해요']
+  :today.length?['오늘 마감되는 공고가\n'+today.length+'건 있어요',next?'그다음 마감은 '+pretty(next.deadline)+'이에요':'놓치지 않게 먼저 확인해요']
+  :week.length?['7일 안에 마감되는 공고가\n'+week.length+'건 있어요','가장 빠른 마감은 '+pretty(week[0].deadline)+'이에요']
+  :next?['이번 주엔 마감이 없어요\n다음 마감은 '+pretty(next.deadline)+'이에요','']
+  :['지금은 마감이 정해진\n공고가 없어요',''];
+ $('#headline').textContent=big;
+ $('#subline').textContent=[small,'언제든 신청할 수 있는 곳 '+a.rolling.length+'곳'].filter(Boolean).join(' · ');
 }
 function render(force=false){
  const now=new Date(),day=kstDate(now),a=arrange(data.notices,now);
@@ -254,9 +279,9 @@ function render(force=false){
  if(!force&&panel.open)panel.close();
  lastKey=k;
  a.past=[...a.closed,...a.archive];
- const tabs=['all','open','rolling',...(a.upcoming.length||active==='upcoming'?['upcoming']:[]),'past'];
+ const tabs=['all','rolling',...(a.upcoming.length||active==='upcoming'?['upcoming']:[]),'past'];
  const groupCount=groups.reduce((v,t)=>v+a[t].length,0);
- stats(a);
+ lastA=a;greet(a);
  calendar(a,day);
  select.replaceChildren(...tabs.map(t=>new Option((t==='all'?'전체':names[t])+' '+(t==='all'?groupCount:a[t].length)+'건',t,false,active===t)));
  const left=nav.scrollLeft;
@@ -272,27 +297,27 @@ function render(force=false){
  const compact=s=>s.replace(/\s/g,'').toLowerCase();
  const matches=n=>compact([n.org,n.title,n.room].join(' ')).includes(compact(query));
  const inDay=n=>!pickDay||n.deadline===pickDay;
- const sections=active==='star'?[...groups,'closed'].map(t=>[t,a[t].filter(n=>stars.has(keyOf(n))&&matches(n))]):(active==='all'?groups:active==='past'?['closed','archive']:[active]).map(t=>[t,a[t].filter(n=>matches(n)&&inDay(n))]);
+ const sections=active==='star'?[...groups,'closed'].map(t=>[t,a[t].filter(n=>stars.has(keyOf(n))&&matches(n))]):(active==='all'?groups:active==='past'?['closed','archive']:[active]).map(t=>[t,a[t].filter(n=>matches(n)&&inDay(n))]).flatMap(([t,rows])=>t==='open'&&active==='all'&&!pickDay?[[t,rows.filter(n=>n.dday===0),'오늘 마감'],[t,rows.filter(n=>n.dday>0),'다음 마감']]:[[t,rows]]);
  const count=sections.reduce((v,[,arr])=>v+arr.length,0);
- summary.replaceChildren(el('b','',(pickDay&&active==='all'?pretty(pickDay)+' 마감 공고':active==='all'?'지금 신청할 수 있는 공고':names[active])+' '+count+'건'),el('span','','한국 시간 기준'));
+ summary.replaceChildren(el('b','',(pickDay&&active==='all'?pretty(pickDay)+' 마감 공고':active==='all'?'지금 신청할 수 있어요 ·':names[active])+' '+count+'건'));
  if(pickDay&&active==='all'){const clear=el('button','clearDay','날짜 선택 해제 ×');clear.onclick=()=>{pickDay='';render(true)};summary.append(clear)}
  items.replaceChildren();
  let leftToShow=size;
- for(const [t,rows] of sections){
+ for(const [t,rows,cap] of sections){
    if(!rows.length||!leftToShow)continue;
-   const caption={open:'마감이 가까운 순',rolling:'상시 모집 · 공실이 생기면 접수',unknown:'접수기간 확인 필요',upcoming:'접수 예정',closed:'최근 마감',archive:'게시 기간이 지난 글 · 접수일 미확인'}[t];
-   const head=el('h2','sectionTitle',caption);head.append(el('span','',rows.length));items.append(head);
+   const caption=cap||{open:'마감이 가까운 순',rolling:'언제든 신청할 수 있어요',unknown:'마감일을 기관에 물어봐야 해요',upcoming:'곧 접수를 시작해요',closed:'최근에 마감됐어요',archive:'오래된 글이에요'}[t];
+   const head=el('h2','sectionTitle',caption);head.append(el('span','',rows.length));const group=el('div','group');items.append(head,group);
    for(const n of rows.slice(0,leftToShow)){
      const c=card({...n,bucket:t});
      c.style.setProperty('--i',Math.min(size-leftToShow,8));
-     items.append(c);
+     group.append(c);
      leftToShow--;
    }
  }
  if(!count){
    const reset=el('button','out','전체 모집 공고 보기');
    reset.onclick=()=>{active='all';pickDay='';search.value=query='';size=10;render(true)};
-   const art=el('img','emptyArt');art.src='./art/shared-workspace.svg';art.alt='';items.append(art,el('p','empty',active==='star'&&!query?'공고 카드의 ☆ 관심을 누르면 여기에 모여요.':query?'일치하는 공고가 없어요. 다른 검색어나 상태를 선택하세요.':'이 상태의 공고가 없어요.'),reset);
+   const art=el('img','emptyArt');art.src='./art/shared-workspace.svg';art.alt='';items.append(art,el('p','empty',active==='star'&&!query?'마음에 드는 공고에 ☆를 눌러 두면 마감 전에 여기서 바로 볼 수 있어요.':query?'찾는 공고가 없어요. 다른 이름으로 찾아볼까요?':'이 상태의 공고가 없어요.'),reset);
  }
  if(count>size){
    const more=el('button','more','더 보기  +'+Math.min(10,count-size));
