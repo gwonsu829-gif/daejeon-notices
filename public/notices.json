@@ -1,5 +1,378 @@
 {
- "fetchedAt": "2026-12-17T03:03:25.765Z",
+ "fetchedAt": "2026-12-17T19:30:42.477Z",
+ "history": [
+  {
+   "id": "biz-2026-0176",
+   "title": "진흥원 유성보육실 `26년 12월 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-12-10 09시 ~ 2026-12-31 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0173",
+   "title": "진흥원 유성분원 `26년 11월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-11-12 09시 ~ 2026-12-09 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0159",
+   "title": "진흥원 유성분원 `26년 10월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-10-08 09시 ~ 2026-11-11 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0154",
+   "title": "진흥원 유성분원 `26년 9월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-09-11 13시 ~ 2026-10-07 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0146",
+   "title": "진흥원 유성분원 `26년 8월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-08-14 09시 ~ 2026-09-11 13시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0143",
+   "title": "진흥원 유성분원 `26년 8월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-08-05 09시 ~ 2026-08-13 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0120",
+   "title": "진흥원 유성분원 `26년 6월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-06-25 09시 ~ 2026-08-04 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0116",
+   "title": "진흥원 `26년 6월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-06-17 09시 ~ 2026-06-24 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0107",
+   "title": "진흥원 `26년 5월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-05-22 09시 ~ 2026-06-16 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0103",
+   "title": "진흥원 `26년 5월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-05-15 09시 ~ 2026-05-21 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0051",
+   "title": "진흥원 `26년 3월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-03-17 09시 ~ 2026-05-14 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0041",
+   "title": "진흥원`26년 3월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-03-06 19시 ~ 2026-03-16 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0025",
+   "title": "진흥원`26년 2월 창업보육실 공실 추가모집 공고",
+   "kind": "신규",
+   "to": "2026-02-04 09시 ~ 2026-03-05 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2026-0013",
+   "title": "진흥원 `26년 1월 창업보육실 공실 추가모집 변경공고",
+   "kind": "신규",
+   "to": "2026-01-22 09시 ~ 2026-02-03 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0122",
+   "title": "진흥원 창업보육실 추가모집 공고",
+   "kind": "신규",
+   "to": "2025-06-10 09시 ~ 2025-07-09 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0166",
+   "title": "도심공실활용 스마트팜 조성사업 운영사 추가 모집 (트랙Ⅱ_나눔문화확산형)",
+   "kind": "신규",
+   "to": "2025-09-10 09시 ~ 2025-09-23 16시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0156",
+   "title": "K-Daejeon 100, 중국(웨이하이) 콰징 입점·판매 지원사업 모집공고",
+   "kind": "신규",
+   "to": "2025-08-08 10시 ~ 2025-12-31 23시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0146",
+   "title": "2025년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 추가모집",
+   "kind": "신규",
+   "to": "2025-07-15 00시 ~ 2025-07-22 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0130",
+   "title": "2025년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 모집",
+   "kind": "신규",
+   "to": "2025-06-12 00시 ~ 2025-07-03 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0127",
+   "title": "2025년 해외온라인 쇼핑몰 트랙2 (직접 입점판매) 지원사업 참여기업 모집",
+   "kind": "신규",
+   "to": "2025-06-12 00시 ~ 2025-07-03 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0126",
+   "title": "2025년 인천공항 중소기업제품 전용면세점 입점지원 참여기업 추가 모집공고",
+   "kind": "신규",
+   "to": "2025-06-12 00시 ~ 2025-06-22 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0100",
+   "title": "2025년 인천공항 중소기업제품 전용면세점 입점지원 참여기업 모집공고",
+   "kind": "신규",
+   "to": "2025-05-19 17시 ~ 2025-06-10 23시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2025-0125",
+   "title": "2024년 해외온라인 쇼핑몰 트랙2 (직접 입점판매) 지원사업 참여기업 모집",
+   "kind": "신규",
+   "to": "2024-12-31 00시 ~ 2024-12-31 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2024-0100",
+   "title": "2024년 홍콩 TV MALL 입점판매지원 참여기업 모집",
+   "kind": "신규",
+   "to": "2024-05-29 09시 ~ 2024-06-07 12시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2024-0096",
+   "title": "2024년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 모집(2차)",
+   "kind": "신규",
+   "to": "2024-05-23 18시 ~ 2024-06-05 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "biz-2024-0084",
+   "title": "2024년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 모집",
+   "kind": "신규",
+   "to": "2024-04-30 17시 ~ 2024-05-17 18시",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "rel-wjTjLI6eHE",
+   "title": "한남대 캠퍼스혁신파크 임대상가 입점자 모집 공고문",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "rel-Crdz5wberk",
+   "title": "2025년 갤러리아 아름드리숍 입점품평회 참가기업 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "rel-GZJvbhEe6C",
+   "title": "2025년 대전사랑몰 로컬상품관 입점지원 사업 참여업체 모집",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "rel-qYr60AJMyf",
+   "title": "2019년 소상공인 제품 홈쇼핑 입점 지원사업 모집",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "rel-1WtnhaNk6m",
+   "title": "2017년도 역직구몰 입점 지원사업 제3차 참여기업 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-852",
+   "title": "2026년 대전 소셜벤처 성장플랫폼 입주기업 상시모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-843",
+   "title": "대전산업단지 청년창업임대공장 입주자 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-810",
+   "title": "2026년 대전광역시 서구 창업허브센터 입주기업 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-718",
+   "title": "2026년 대전테크노파크 글로벌R&D센터 입주기업 상시모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-674",
+   "title": "2026년 제2차 여성기업종합지원센터 대전센터 여성 BI 신규 입주기업 모집공고",
+   "kind": "신규",
+   "to": "2026-09-23 ~ 2026-10-23",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-672",
+   "title": "2026년 5차 대전창업허브 및 대전소셜벤처캠퍼스 입주기업 모집 공고",
+   "kind": "신규",
+   "to": "2026-09-23 ~ 2026-10-13 16:00",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-653",
+   "title": "2026년 3차 대전창업성장캠퍼스 입주기업 모집 공고",
+   "kind": "신규",
+   "to": "2026-09-14 ~ 2026-10-02 17:00",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-605",
+   "title": "2026년 제3차 대전 팁스타운 입주기업 모집 공고",
+   "kind": "신규",
+   "to": "2026-09-01 ~ 2026-09-28 16:00",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-600",
+   "title": "대전산업단지 청년창업임대공장 입주자 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "portal-594",
+   "title": "2026년 2차 대전디자인진흥원 입주기업 모집 재공고",
+   "kind": "신규",
+   "to": "2026-09-03 ~ 2026-09-04 18:00",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-046e16f16853b2",
+   "title": "「서구 창업허브센터」 입주기업 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-24fed56f275aba",
+   "title": "[임대] 대전산업단지 청년창업임대공장 입주자 모집공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-253bb7b340533c",
+   "title": "청춘정거장 창업공간 입주기업 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-280b73f1533eed",
+   "title": "「서구 창업허브센터」 입주기업 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-3150361737fb83",
+   "title": "32 공지사항 2026 대전콘텐츠기업지원센터 2회차 개별.공용 입주실 모집공고",
+   "kind": "신규",
+   "to": "2026-07-08 ~ 2026-07-21 16:00",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-38a95eac7e8a6c",
+   "title": "충남대학교 창업보육센터(용산동) 신규 입주기업 수시 모집공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-6cfea2aececd8a",
+   "title": "「수밋들 상생협력상가」입주기업 모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-c83d6ee9eaa7bc",
+   "title": "[임대] 대전산업단지 청년창업임대공장 입주자 모집공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-d4bd6e39741e63",
+   "title": "2026년 2차 충남대학교 창업보육센터 입주기업 모집공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "source-d87cbfb64e3c46",
+   "title": "「서구 창업허브센터」 입주기업 추가모집 공고",
+   "kind": "신규",
+   "to": "",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "review-belt-183091",
+   "title": "과학벨트지원센터 입주자 모집 공고",
+   "kind": "신규",
+   "to": "2026-11-18 ~ 2026-12-18 18:00",
+   "at": "2026-12-17T19:30:42.477Z"
+  },
+  {
+   "id": "review-science-53443",
+   "title": "사이언스센터 입주기관(기업) 모집공고",
+   "kind": "신규",
+   "to": "2026-12-30",
+   "at": "2026-12-17T19:30:42.477Z"
+  }
+ ],
  "source": {
   "site": "https://www.djbea.or.kr",
   "keyword": "입주",
@@ -7,10 +380,458 @@
    "사업공고",
    "유관기관공고"
   ],
-  "requests": 20,
-  "gapMs": 2000
+  "requests": 43,
+  "gapMs": 2000,
+  "kstartup": {
+   "received": 4,
+   "kept": 3
+  },
+  "keywords": [
+   "입주",
+   "보육실",
+   "공실",
+   "입점",
+   "입실",
+   "임대공장",
+   "창업공간",
+   "잔여호실"
+  ],
+  "report": [
+   {
+    "name": "기업마당",
+    "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200View.do",
+    "checked": 16,
+    "status": "정상",
+    "found": 14
+   },
+   {
+    "name": "대덕구",
+    "url": "https://www.daedeok.go.kr/dpt/dpt04/DPT040204_cmmBoardList.do",
+    "status": "정상",
+    "checked": 11,
+    "found": 0
+   },
+   {
+    "name": "대덕구 공지",
+    "url": "https://www.daedeok.go.kr/dpt/dpt04/DPT040101_cmmBoardList.do",
+    "status": "정상",
+    "checked": 10,
+    "found": 0
+   },
+   {
+    "name": "대전도시공사",
+    "url": "https://www.dcco.kr/",
+    "status": "정책 조회 400",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "대전시",
+    "url": "https://www.daejeon.go.kr/drh/drhGosiList.do",
+    "status": "정상",
+    "checked": 10,
+    "found": 0
+   },
+   {
+    "name": "대전창업온라인",
+    "url": "https://d-startup.kr/board.es?bid=0013&cg_code=C02&mid=a10702000000",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "대전창조경제혁신센터",
+    "url": "https://ccei.creativekorea.or.kr/daejeon/",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "대전TP",
+    "url": "https://www.djtp.or.kr/board.es?bid=0132&mid=a20104000000",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "동구",
+    "url": "https://eminwon.donggu.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,04",
+    "status": "목록 확인 필요",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "동구 공지",
+    "url": "https://www.donggu.go.kr/dg/kor/article/newsNotice",
+    "status": "목록 확인 필요",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "목원대 공지",
+    "url": "https://edc.mokwon.ac.kr/sub04/notice.html",
+    "status": "정상",
+    "checked": 26,
+    "found": 0
+   },
+   {
+    "name": "목원대 창업진흥센터",
+    "url": "https://edc.mokwon.ac.kr/sub03/business_announcement.html",
+    "status": "정상",
+    "checked": 4,
+    "found": 0
+   },
+   {
+    "name": "사업공고/공실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 20,
+    "found": 1,
+    "status": "정상"
+   },
+   {
+    "name": "사업공고/보육실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 20,
+    "found": 15,
+    "status": "정상"
+   },
+   {
+    "name": "사업공고/임대공장",
+    "url": "https://www.djbea.or.kr",
+    "checked": 0,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "사업공고/입실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 0,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "사업공고/입점",
+    "url": "https://www.djbea.or.kr",
+    "checked": 10,
+    "found": 10,
+    "status": "정상"
+   },
+   {
+    "name": "사업공고/잔여호실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 2,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "사업공고/창업공간",
+    "url": "https://www.djbea.or.kr",
+    "checked": 0,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "사회적경제혁신타운",
+    "url": "https://djse.or.kr/",
+    "status": "목록 확인 필요",
+    "checked": 9,
+    "found": 0
+   },
+   {
+    "name": "산업단지관리공단",
+    "url": "https://djic.or.kr/bbs/board.php?bo_table=business2",
+    "status": "정상",
+    "checked": 15,
+    "found": 3
+   },
+   {
+    "name": "서구",
+    "url": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/list.do",
+    "status": "정상",
+    "checked": 21,
+    "found": 6
+   },
+   {
+    "name": "서구 공지",
+    "url": "https://www.seogu.go.kr/bbs/BBSMSTR_000000000275/list.do",
+    "status": "정상",
+    "checked": 21,
+    "found": 0
+   },
+   {
+    "name": "소상공인24",
+    "url": "https://www.sbiz24.kr/",
+    "status": "목록 확인 필요",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "소상공인시장진흥공단",
+    "url": "https://www.semas.or.kr/",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "여성기업종합지원센터",
+    "url": "https://www.wbiz.or.kr/notice/bizList.do?bbsId=BBS_0002",
+    "status": "HTTP 404",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "유관기관공고/공실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 0,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "유관기관공고/보육실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 3,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "유관기관공고/임대공장",
+    "url": "https://www.djbea.or.kr",
+    "checked": 1,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "유관기관공고/입실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 0,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "유관기관공고/입점",
+    "url": "https://www.djbea.or.kr",
+    "checked": 10,
+    "found": 5,
+    "status": "정상"
+   },
+   {
+    "name": "유관기관공고/잔여호실",
+    "url": "https://www.djbea.or.kr",
+    "checked": 0,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "유관기관공고/창업공간",
+    "url": "https://www.djbea.or.kr",
+    "checked": 0,
+    "found": 0,
+    "status": "정상"
+   },
+   {
+    "name": "유성구",
+    "url": "https://www.yuseong.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/list.do",
+    "status": "정상",
+    "checked": 10,
+    "found": 0
+   },
+   {
+    "name": "정보문화산업진흥원",
+    "url": "https://www.dicia.or.kr/",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "중구",
+    "url": "https://www.djjunggu.go.kr/prog/saeolGosi/GOSI/sub03_06/list.do",
+    "status": "정상",
+    "checked": 11,
+    "found": 0
+   },
+   {
+    "name": "중구 공지",
+    "url": "https://www.djjunggu.go.kr/bbs/BBSMSTR_000000000136/list.do",
+    "status": "정상",
+    "checked": 11,
+    "found": 0
+   },
+   {
+    "name": "충남대 미래창업원",
+    "url": "https://startup.cnu.ac.kr/startup/community/notice.do",
+    "status": "정상",
+    "checked": 15,
+    "found": 2
+   },
+   {
+    "name": "콘텐츠기업지원센터",
+    "url": "https://dcon.dicia.or.kr/boards/notices",
+    "status": "정상",
+    "checked": 6,
+    "found": 1
+   },
+   {
+    "name": "특구진흥재단",
+    "url": "https://www.innopolis.or.kr/board?menuId=MENU00318",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "한남대",
+    "url": "https://www.hannam.ac.kr/kor/community/community_01_1.html",
+    "status": "정상",
+    "checked": 31,
+    "found": 0
+   },
+   {
+    "name": "한밭대 보육센터",
+    "url": "https://bi.hanbat.ac.kr/_prog/_board/?code=bi_03&site_dvs_cd=kr&menu_dvs_cd=0402",
+    "status": "정상",
+    "checked": 12,
+    "found": 0
+   },
+   {
+    "name": "BI-Net",
+    "url": "https://www.smes.go.kr/binet/board/editView.do?boardID=RECRUIT&frefaceCode=ENTERPRISERECRUIT",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "DIPS",
+    "url": "https://www.dips.or.kr/pbanc?mid=a10201000000",
+    "status": "수집 제한",
+    "checked": 0,
+    "found": 0
+   },
+   {
+    "name": "KAIST 보육센터",
+    "url": "https://tbic.kaist.ac.kr/boards/lists/open_venture",
+    "status": "정상",
+    "checked": 7,
+    "found": 0
+   },
+   {
+    "name": "LH 대전 상가",
+    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1069&cnpCd=30",
+    "status": "정상",
+    "checked": 3,
+    "found": 0
+   }
+  ],
+  "joins": [
+   {
+    "kept": "biz-2026-0176",
+    "removed": "portal-894",
+    "conflict": false
+   },
+   {
+    "kept": "ks-179966",
+    "removed": "portal-885",
+    "conflict": false
+   },
+   {
+    "kept": "biz-2026-0173",
+    "removed": "portal-811",
+    "conflict": true
+   },
+   {
+    "kept": "biz-2026-0154",
+    "removed": "portal-645",
+    "conflict": true
+   },
+   {
+    "kept": "portal-810",
+    "removed": "source-77137e3ac1e14a",
+    "conflict": false
+   },
+   {
+    "kept": "portal-843",
+    "removed": "source-d23815eb0126a4",
+    "conflict": false
+   }
+  ]
  },
  "notices": [
+  {
+   "id": "ks-179966",
+   "board": "K-Startup",
+   "org": "대전서구청년창업지원센터",
+   "title": "2027년 대전광역시 서구 청년창업지원센터 입주기업 1차 모집 공고",
+   "category": "시설ㆍ공간ㆍ보육",
+   "siteStatus": "진행중",
+   "postPeriod": "",
+   "applyPeriod": "2026-12-07 ~ 2026-12-18",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179966",
+   "hints": [
+    "대전광역시 서구 청년창업지원센터에서는 대전 서구의 청년 창업자 및 예비창업자에게 안정적인 창업 활동을 위한 공간 제공 및 창업 초기 기업의 지속 성장 기여를 위해 다음과 같이 신규 입주기업 및 예비창업자를 모집하오니 많은 관심과 참여 바랍니다.",
+    "심사 및 평가 1. 심사일정 - 서류심사: 2026.12.21.(월) ~ 12.23.(수) - 면접심사: 2026.12.28.(월) ~ 12.30.(수) 중 예정 - 결과발표: 2026.12.30.(수) ※ 평가 세부일정은 추후 안내 예정 2) 서류심사: 제출된 사업계획서 등을 토대로 평가 3) 면접심사: 서류심사 통과자를 대상으로 선정심사기준에 의해 평가"
+   ],
+   "references": [
+    {
+     "board": "기업마당",
+     "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000885",
+     "period": "2026-12-07 ~ 2026-12-18 14:00",
+     "conflict": false
+    }
+   ],
+   "docs": [
+    {
+     "name": "2027년+대전광역시+서구+청년창업지원센터+입주기업+1차+모집+공고.hwpx",
+     "format": "HWPX",
+     "addresses": [],
+     "hash": "1249fb1c87144a60b97147d836cf8010484f20022b534177e0c7d66125e7010b",
+     "matches": [
+      {
+       "start": "2026-12-07",
+       "end": "2026-12-18",
+       "time": "14:00",
+       "quote": "신청기간 : 2026.12.07.(월) ~ 2026.12.18.(금) 14:00"
+      }
+     ],
+     "status": "확인"
+    },
+    {
+     "name": "2027년 1차 대전광역시 서구 청년창업지원센터 입주기업 모집 공고.pdf",
+     "format": "PDF",
+     "addresses": [],
+     "hash": "be8eb6848dab95fa12778390673f04fba311a07912ca9649a5a5746f9eb96e3f",
+     "matches": [],
+     "status": "기간 미확인"
+    }
+   ]
+  },
+  {
+   "id": "ks-179656",
+   "board": "K-Startup",
+   "org": "(재)대전창조경제혁신센터",
+   "title": "[대전창조경제혁신센터] 2026년 웰컴 스테이 지원사업 참여기업 모집 재공고",
+   "category": "시설ㆍ공간ㆍ보육",
+   "siteStatus": "진행중",
+   "postPeriod": "",
+   "applyPeriod": "2026-10-28 ~ 2027-02-28",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179656",
+   "hints": [
+    "(재)대전창조경제혁신센터는 창업도시 대전으로 유입(정착)하는 스타트업의 조기 안착을 지원하고 참여 확대를 위해 「2026년 웰컴 스테이 지원사업」참가기업 모집을 재공고하오니 대전 이전(예정) 및 대전 창업기업의 많은 참여를 바랍니다.",
+    "선정 평가(서류평가) 진행 후 선정통보(개별통보) 및 협약체결 예정"
+   ]
+  },
+  {
+   "id": "ks-176566",
+   "board": "K-Startup",
+   "org": "한국토지주택공사",
+   "title": "한남대학교 캠퍼스혁신파크 산학연혁신허브 입점기업 모집 공고(A동 교차지원 허용)",
+   "category": "시설ㆍ공간ㆍ보육",
+   "siteStatus": "진행중",
+   "postPeriod": "",
+   "applyPeriod": "2026-06-26 ~ 2026-12-31",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176566",
+   "hints": [
+    "지역 혁신성장의 거점, 한남대학교 캠퍼스혁신파크의 입점자를 상시모집하오니 열정적인 창업기업, 성장기업의 많은 관심과 참여를 바랍니다.",
+    "모집절차 모집공고-입점신청-심사 및 1차 배정-2차 배정-계약 및 입점 (* 자세한 내용은 공고문에서 확인 바랍니다.) 심사방법 자격심사, 사업계획서 심사 순 진행하며 심사결과 합산점수 60점 이상 득점 기업 대상 우선순위에 따라 호실배정 후 결과발표 (* 자세한 내용은 공고문에서 확인 바랍니다.)"
+   ]
+  },
   {
    "id": "biz-2026-0165",
    "board": "사업공고",
@@ -18,7 +839,7 @@
    "title": "2026년 벤처타운 장영실관 및 다산관 추가 입주모집공고 실시",
    "category": "기타",
    "siteStatus": "진행중",
-   "siteDday": "D-14",
+   "siteDday": "D-13",
    "postPeriod": "2026-10-29 ~ 2026-12-31",
    "applyPeriod": "2026-10-29 09시 ~ 2026-12-31 00시",
    "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0165&menuKey=TOfnnvp207",
@@ -26,7 +847,28 @@
    "files": [
     "벤처타운+입주기업+모집공고(2026.10.29).hwp",
     "별표 1. 벤처타운 입주신청서(안).hwp"
-   ]
+   ],
+   "docs": [
+    {
+     "name": "벤처타운 입주기업 모집공고(2026.10.29).hwp",
+     "format": "HWP",
+     "addresses": [
+      "대덕구 신일동로 105",
+      "대덕구 신일서로85번길 91"
+     ],
+     "hash": "64b0538b7e708d585be9b88b79ba8e815e69477f3ce9501e516739fbf2a7125e",
+     "matches": [
+      {
+       "start": "2026-10-29",
+       "end": "2026-12-31",
+       "time": null,
+       "quote": "모집기간 : 2026. 10. 29.(목) ~ 2026. 12. 31.(목)"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "room": "장영실관 103호 · 201-2호 / 다산관 303호"
   },
   {
    "id": "biz-2026-0119",
@@ -35,7 +877,7 @@
    "title": "2026년 대전사회적경제혁신타운 입주기업 모집 공고",
    "category": "기타",
    "siteStatus": "진행중",
-   "siteDday": "D-379",
+   "siteDday": "D-378",
    "postPeriod": "2026-06-19 ~ 2027-12-31",
    "applyPeriod": "2026-06-19 00시 ~ 2027-12-31 00시",
    "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0119&menuKey=TOfnnvp207",
@@ -47,6 +889,23 @@
    ],
    "files": [
     "[붙임 1] 2026년 대전사회적경제혁신타운 입주기업 모집 공고.hwp"
+   ],
+   "docs": [
+    {
+     "name": "[붙임 1] 2026년 대전사회적경제혁신타운 입주기업 모집 공고.hwp",
+     "format": "HWP",
+     "addresses": [
+      "동구 비래서로62번길 43"
+     ],
+     "hash": "835d6d4d86f0793eb2adfe443129a1a8e7945604f9c9693a43b5b190609aecc1",
+     "matches": [
+      {
+       "rolling": true,
+       "quote": "모집기간) 상시모집"
+      }
+     ],
+     "status": "확인"
+    }
    ]
   },
   {
@@ -56,7 +915,7 @@
    "title": "2026년 벤처타운 장영실관 및 다산관 추가 입주모집공고",
    "category": "기타",
    "siteStatus": "진행중",
-   "siteDday": "D-14",
+   "siteDday": "D-13",
    "postPeriod": "2026-06-16 ~ 2026-12-31",
    "applyPeriod": "2026-06-16 00시 ~ 2026-12-31 00시",
    "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0117&menuKey=TOfnnvp207",
@@ -66,7 +925,28 @@
    "files": [
     "별표 1. 벤처타운 입주신청서(안).hwp",
     "벤처타운+입주기업+모집공고(2026.06.16).hwp"
-   ]
+   ],
+   "docs": [
+    {
+     "name": "벤처타운 입주기업 모집공고(2026.06.16).hwp",
+     "format": "HWP",
+     "addresses": [
+      "대덕구 신일동로 105",
+      "대덕구 신일서로85번길 91"
+     ],
+     "hash": "9beda47d46478638c6b8a754acd5395129c750f115f85b38ecb7d91166efe74b",
+     "matches": [
+      {
+       "start": "2026-06-16",
+       "end": "2026-12-31",
+       "time": null,
+       "quote": "모집기간 : 2026. 6. 16.(화) ~ 2026. 12. 31.(목)"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "room": "장영실관 402-1호 · 다산관 303호 중복 안내"
   },
   {
    "id": "biz-2025-0110",
@@ -75,20 +955,38 @@
    "title": "2025년 대전사회적경제혁신타운 입주기업 모집 공고(잔여호실 문의)",
    "category": "기타",
    "siteStatus": "진행중",
-   "siteDday": "D-14",
+   "siteDday": "D-13",
    "postPeriod": "2025-05-19 ~ 2026-12-31",
    "applyPeriod": "2025-05-19 00시 ~ 2026-12-31 23시",
    "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0110&menuKey=TOfnnvp207",
    "hints": [
-    "조회수 6,759 2025년 대전사회적경제혁신타운 입주기업 모집 공고(잔여호실 문의) 사업공고번호 202505016 접수기간 2025-05-19 ~ 2026-1",
-    "입주시기→입주신청 →선정 순서에 따라 입주 희망 호실 선착순 배정 ※ 진흥원이 지정한 입주개시일로부터 10 일 이내 . 단 , 부득이한 사정이",
+    "조회수 6,788 2025년 대전사회적경제혁신타운 입주기업 모집 공고(잔여호실 문의) 사업공고번호 202505016 접수기간 2025-05-19 ~ 2026-1",
+    "희망 입주시기 ※ 입주시기→입주신청 →선정 순서에 따라 입주 희망 호실 선착순 배정 ※ 진흥원이 지정한 입주개시일로부터 10 일 이내 . 단 , 부득이한 사정이",
     "증금 ) 이행보증보험으로 대체 ( 계약일 + 1 개월 ) 신청방법 ○ (접수기간) 상시모집 / 2025. 5. 19.(월) ~ 공고 변경시까지 ○ (제 출 처)",
     "1 회 연간 사업실적에 대한 성과평가를 실시함 ○ 입주기업은 지정 기한까지 입주를 완료하여야 하며 , 부득이하게 기한 내 입주하지 못 할 경우 대전일자리경제 진"
    ],
    "files": [
     "[붙임 1] 2025년 대전사회적경제혁신타운 입주기업 모집 공고.hwp",
     "[붙임 2] 혁신타운 호실 배치 현황.pdf"
-   ]
+   ],
+   "docs": [
+    {
+     "name": "[붙임 1] 2025년 대전사회적경제혁신타운 입주기업 모집 공고.hwp",
+     "format": "HWP",
+     "addresses": [
+      "동구 비래서로62번길 47"
+     ],
+     "hash": "de466dddc1e23e42337eddbfd69970fbf90adc7c173fa8bd5a1e07eab5068482",
+     "matches": [
+      {
+       "rolling": true,
+       "quote": "모집기간) 상시모집"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "superseded": "biz-2026-0119"
   },
   {
    "id": "biz-2026-0153",
@@ -1156,6 +2054,21 @@
    "hints": [],
    "files": [
     "안녕센터 셰어하우스 오피스 모집공고.pdf"
+   ],
+   "docs": [
+    {
+     "name": "안녕센터 셰어하우스 오피스 모집공고.pdf",
+     "format": "PDF",
+     "addresses": [],
+     "hash": "a72c8079f81522e3aa80484810271ac875b24188f2cd45422ef5e9257ed1fa8a",
+     "matches": [
+      {
+       "rolling": true,
+       "quote": "신청 기간 입주자 모집 완료 시까지 상시 모집"
+      }
+     ],
+     "status": "확인"
+    }
    ]
   },
   {
@@ -1516,7 +2429,1012 @@
    "category": "기타",
    "postPeriod": "2011-04-05 ~",
    "applyPeriod": "",
-   "url": "https://www.djbea.or.kr/board/view?menuKey=DHin1tfb0J&bbsId=BOARD00001&regNo=sfJJje4t0t"
+   "url": "https://www.djbea.or.kr/board/view?menuKey=DHin1tfb0J&bbsId=BOARD00001&regNo=sfJJje4t0t",
+   "hints": [
+    "는 녹색환경기업(예비창업자 포함)을 2011. 4. 22(금) 17:00까지 공모합니다. 2011년 3월 28일 한 국 환 경 산 업 기 술 원 장 1. 신청 및",
+    "28일 한 국 환 경 산 업 기 술 원 장 1. 신청 및 평가 일정 - 모집기간 : '11. 3. 28 ~ 4. 22(26일간) - 선정평가기준 : 창업자의 경영"
+   ],
+   "files": [],
+   "docs": []
+  },
+  {
+   "id": "biz-2026-0176",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 유성보육실 `26년 12월 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "진행중",
+   "siteDday": "D-13",
+   "postPeriod": "2026-12-10 ~ 2026-12-31",
+   "applyPeriod": "2026-12-10 09시 ~ 2026-12-31 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0176&menuKey=TOfnnvp207",
+   "hints": [],
+   "files": [
+    "2026년 진흥원 유성보육실 모집공고(안).hwpx",
+    "입주신청서 (6) (4) (1).hwpx"
+   ],
+   "docs": [
+    {
+     "name": "2026년 진흥원 유성보육실 모집공고(안).hwpx",
+     "format": "HWPX",
+     "addresses": [],
+     "hash": "25dc7e151cf4c9d129a8f330bc93829db14facaf6470e5bdceaa1b17b41acb76",
+     "matches": [
+      {
+       "start": "2026-12-10",
+       "end": "2026-12-31",
+       "time": null,
+       "quote": "모집기간 : 2026. 12. 10. ~ 12. 31."
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "references": [
+    {
+     "board": "기업마당",
+     "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000894",
+     "period": "2026-12-10 ~ 2026-12-31",
+     "conflict": false
+    }
+   ],
+   "locationWarning": "기업마당 기재 주소가 대전 외 지역이며 첨부 주소는 접수처입니다. 입주 위치를 기관에 확인하세요.",
+   "locationNote": "기업마당 기재 주소가 대전 외 지역이며 첨부 주소는 접수처입니다. 입주 위치를 기관에 확인하세요."
+  },
+  {
+   "id": "biz-2026-0173",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 유성분원 `26년 11월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-11-12 ~ 2026-12-09",
+   "applyPeriod": "2026-11-12 09시 ~ 2026-12-09 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0173&menuKey=TOfnnvp207",
+   "references": [
+    {
+     "board": "기업마당",
+     "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000811",
+     "period": "2026-11-12 ~ 2026-12-31",
+     "conflict": true
+    }
+   ]
+  },
+  {
+   "id": "biz-2026-0159",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 유성분원 `26년 10월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-10-08 ~ 2026-11-11",
+   "applyPeriod": "2026-10-08 09시 ~ 2026-11-11 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0159&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0154",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 유성분원 `26년 9월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-09-11 ~ 2026-10-07",
+   "applyPeriod": "2026-09-11 13시 ~ 2026-10-07 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0154&menuKey=TOfnnvp207",
+   "references": [
+    {
+     "board": "기업마당",
+     "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000645",
+     "period": "2026-09-11 ~ 2026-12-31",
+     "conflict": true
+    }
+   ]
+  },
+  {
+   "id": "biz-2026-0146",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 유성분원 `26년 8월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-08-14 ~ 2026-09-11",
+   "applyPeriod": "2026-08-14 09시 ~ 2026-09-11 13시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0146&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0143",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 유성분원 `26년 8월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-08-05 ~ 2026-08-13",
+   "applyPeriod": "2026-08-05 09시 ~ 2026-08-13 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0143&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0120",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 유성분원 `26년 6월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-06-25 ~ 2026-08-04",
+   "applyPeriod": "2026-06-25 09시 ~ 2026-08-04 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0120&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0116",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 `26년 6월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-06-17 ~ 2026-06-24",
+   "applyPeriod": "2026-06-17 09시 ~ 2026-06-24 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0116&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0107",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 `26년 5월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-05-22 ~ 2026-06-16",
+   "applyPeriod": "2026-05-22 09시 ~ 2026-06-16 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0107&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0103",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 `26년 5월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-05-15 ~ 2026-05-21",
+   "applyPeriod": "2026-05-15 09시 ~ 2026-05-21 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0103&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0051",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 `26년 3월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-03-17 ~ 2026-05-14",
+   "applyPeriod": "2026-03-17 09시 ~ 2026-05-14 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0051&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0041",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원`26년 3월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-03-06 ~ 2026-03-16",
+   "applyPeriod": "2026-03-06 19시 ~ 2026-03-16 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0041&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0025",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원`26년 2월 창업보육실 공실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-02-04 ~ 2026-03-05",
+   "applyPeriod": "2026-02-04 09시 ~ 2026-03-05 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0025&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2026-0013",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 `26년 1월 창업보육실 공실 추가모집 변경공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2026-01-22 ~ 2026-02-03",
+   "applyPeriod": "2026-01-22 09시 ~ 2026-02-03 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2026-0013&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0122",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "진흥원 창업보육실 추가모집 공고",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-06-10 ~ 2025-07-09",
+   "applyPeriod": "2025-06-10 09시 ~ 2025-07-09 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0122&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0166",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "도심공실활용 스마트팜 조성사업 운영사 추가 모집 (트랙Ⅱ_나눔문화확산형)",
+   "category": "기타",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-09-10 ~ 2025-09-23",
+   "applyPeriod": "2025-09-10 09시 ~ 2025-09-23 16시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0166&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0156",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "K-Daejeon 100, 중국(웨이하이) 콰징 입점·판매 지원사업 모집공고",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-08-08 ~ 2025-12-31",
+   "applyPeriod": "2025-08-08 10시 ~ 2025-12-31 23시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0156&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0146",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2025년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 추가모집",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-07-15 ~ 2025-07-22",
+   "applyPeriod": "2025-07-15 00시 ~ 2025-07-22 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0146&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0130",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2025년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 모집",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-06-12 ~ 2025-07-03",
+   "applyPeriod": "2025-06-12 00시 ~ 2025-07-03 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0130&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0127",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2025년 해외온라인 쇼핑몰 트랙2 (직접 입점판매) 지원사업 참여기업 모집",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-06-12 ~ 2025-07-03",
+   "applyPeriod": "2025-06-12 00시 ~ 2025-07-03 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0127&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0126",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2025년 인천공항 중소기업제품 전용면세점 입점지원 참여기업 추가 모집공고",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-06-12 ~ 2025-06-22",
+   "applyPeriod": "2025-06-12 00시 ~ 2025-06-22 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0126&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0100",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2025년 인천공항 중소기업제품 전용면세점 입점지원 참여기업 모집공고",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2025-05-19 ~ 2025-06-10",
+   "applyPeriod": "2025-05-19 17시 ~ 2025-06-10 23시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0100&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2025-0125",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2024년 해외온라인 쇼핑몰 트랙2 (직접 입점판매) 지원사업 참여기업 모집",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2024-12-31 ~ 2024-12-31",
+   "applyPeriod": "2024-12-31 00시 ~ 2024-12-31 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2025-0125&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2024-0100",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2024년 홍콩 TV MALL 입점판매지원 참여기업 모집",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2024-05-29 ~ 2024-06-07",
+   "applyPeriod": "2024-05-29 09시 ~ 2024-06-07 12시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2024-0100&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2024-0096",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2024년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 모집(2차)",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2024-05-23 ~ 2024-06-05",
+   "applyPeriod": "2024-05-23 18시 ~ 2024-06-05 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2024-0096&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "biz-2024-0084",
+   "board": "사업공고",
+   "org": "대전일자리경제진흥원",
+   "title": "2024년 해외온라인 쇼핑몰 트랙1(알리바바,아마존,이베이,쇼피) 입점판매 지원사업 참여기업 모집",
+   "category": "국내·외 마케팅지원",
+   "siteStatus": "마감",
+   "siteDday": "",
+   "postPeriod": "2024-04-30 ~ 2024-05-17",
+   "applyPeriod": "2024-04-30 17시 ~ 2024-05-17 18시",
+   "url": "https://www.djbea.or.kr/mps/bizTskPbnc/view?tsk_pbnc_id=2024-0084&menuKey=TOfnnvp207"
+  },
+  {
+   "id": "rel-wjTjLI6eHE",
+   "board": "유관기관공고",
+   "org": "한국토지주택공사",
+   "title": "한남대 캠퍼스혁신파크 임대상가 입점자 모집 공고문",
+   "category": "창업/벤처",
+   "postPeriod": "2026-10-28 ~ 2026-11-11",
+   "applyPeriod": "",
+   "url": "https://www.djbea.or.kr/board/view?menuKey=DHin1tfb0J&bbsId=BOARD00001&regNo=wjTjLI6eHE"
+  },
+  {
+   "id": "rel-Crdz5wberk",
+   "board": "유관기관공고",
+   "org": "(재)충남창조경제혁신센터",
+   "title": "2025년 갤러리아 아름드리숍 입점품평회 참가기업 모집 공고",
+   "category": "판로수출",
+   "postPeriod": "2025-07-01 ~ 2025-07-18",
+   "applyPeriod": "",
+   "url": "https://www.djbea.or.kr/board/view?menuKey=DHin1tfb0J&bbsId=BOARD00001&regNo=Crdz5wberk"
+  },
+  {
+   "id": "rel-GZJvbhEe6C",
+   "board": "유관기관공고",
+   "org": "(주)현대이지웰",
+   "title": "2025년 대전사랑몰 로컬상품관 입점지원 사업 참여업체 모집",
+   "category": "소상공인/여성/장애인",
+   "postPeriod": "2025-04-11 ~ 2025-06-30",
+   "applyPeriod": "",
+   "url": "https://www.djbea.or.kr/board/view?menuKey=DHin1tfb0J&bbsId=BOARD00001&regNo=GZJvbhEe6C"
+  },
+  {
+   "id": "rel-qYr60AJMyf",
+   "board": "유관기관공고",
+   "org": "소상공인시장진흥공단",
+   "title": "2019년 소상공인 제품 홈쇼핑 입점 지원사업 모집",
+   "category": "소상공인/여성/장애인",
+   "postPeriod": "2019-04-15 ~ 2019-11-30",
+   "applyPeriod": "",
+   "url": "https://www.djbea.or.kr/board/view?menuKey=DHin1tfb0J&bbsId=BOARD00001&regNo=qYr60AJMyf"
+  },
+  {
+   "id": "rel-1WtnhaNk6m",
+   "board": "유관기관공고",
+   "org": "중소벤처기업부",
+   "title": "2017년도 역직구몰 입점 지원사업 제3차 참여기업 모집 공고",
+   "category": "판로수출",
+   "postPeriod": "2017-09-27 ~ 2017-10-10",
+   "applyPeriod": "",
+   "url": "https://www.djbea.or.kr/board/view?menuKey=DHin1tfb0J&bbsId=BOARD00001&regNo=1WtnhaNk6m"
+  },
+  {
+   "id": "portal-852",
+   "title": "2026년 대전 소셜벤처 성장플랫폼 입주기업 상시모집 공고",
+   "org": "대전기업정보포털",
+   "board": "기업마당",
+   "postPeriod": "2026-11-30 ~",
+   "applyPeriod": "",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000852",
+   "hints": [
+    "신청기간 : 2026년 11월 26일(목) ~ 공실 소진 시까지",
+    "상시 모집"
+   ],
+   "addresses": [
+    "중구 중앙로 119"
+   ],
+   "docs": [
+    {
+     "name": "2026년 소셜벤처 성장플랫폼 입주기업 상시모집 공고.pdf",
+     "format": "PDF",
+     "addresses": [
+      "중구 중앙로 119"
+     ],
+     "hash": "abccb37f31c4504eaad37e4024943759782e3c074b9d6a124bcf76f4ef683de2",
+     "matches": [
+      {
+       "rolling": true,
+       "start": "2026-11-26",
+       "quote": "모집기간 : 2026년 11월 26일(목) ~ 공실 소진 시까지"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "locationNote": "포털 간 시작일 표기가 달라 첨부 공고문의 11월 26일을 기준으로 했습니다.",
+   "geo": [
+    {
+     "x": 2051,
+     "y": 5777,
+     "outline": false,
+     "key": "geo90d9574956f7",
+     "address": "중구 중앙로 119",
+     "name": "D-Station",
+     "room": "접수 조건은 원문 확인"
+    }
+   ]
+  },
+  {
+   "id": "portal-843",
+   "title": "대전산업단지 청년창업임대공장 입주자 모집 공고",
+   "org": "대전산업단지관리공단",
+   "board": "기업마당",
+   "postPeriod": "2026-11-26 ~",
+   "applyPeriod": "",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000843",
+   "hints": [
+    "신청기간 : 2026. 11. 17.(화) ~ 상시접수",
+    "상시 모집"
+   ],
+   "addresses": [
+    "대덕구 대화로150번길 113"
+   ],
+   "docs": [
+    {
+     "name": "대전산업단지 청년창업임대공장 임대공고.pdf",
+     "format": "PDF",
+     "addresses": [
+      "대덕구 대화로150번길 113"
+     ],
+     "hash": "66e76a401717c0695f1c7b627f9e427594b6c9ec2b727b0a436119eac9134ad5",
+     "matches": [
+      {
+       "rolling": true,
+       "start": "2026-11-17",
+       "quote": "입주신청서 접수 서류 검토 및입주심의 호실배정 및입주선정통보 임대차계약 체결 입주 2026. 11. 17~ 상시 (09:00~17:00)"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "original": "https://djic.or.kr/bbs/board.php?bo_table=business2&wr_id=51",
+   "references": [
+    {
+     "board": "산업단지관리공단",
+     "url": "https://djic.or.kr/bbs/board.php?bo_table=business2&wr_id=51",
+     "period": "",
+     "conflict": false
+    }
+   ],
+   "geo": [
+    {
+     "x": 83,
+     "y": 1093,
+     "outline": false,
+     "key": "geo4c77f7756e04",
+     "address": "대덕구 대화로150번길 113",
+     "name": "청년창업임대공장",
+     "room": "접수 조건은 원문 확인"
+    }
+   ]
+  },
+  {
+   "id": "portal-810",
+   "title": "2026년 대전광역시 서구 창업허브센터 입주기업 모집 공고",
+   "org": "대전광역시 서구",
+   "board": "기업마당",
+   "postPeriod": "2026-11-13 ~",
+   "applyPeriod": "",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000810",
+   "hints": [
+    "신청기간 : 2026. 11. 11.(수) ~ 잔여석 입주 완료 시까지",
+    "상시 모집"
+   ],
+   "addresses": [
+    "서구 정림동로7번길 28-12"
+   ],
+   "docs": [
+    {
+     "name": "서구 창업허브센터 입주기업 모집 공고문.pdf",
+     "format": "PDF",
+     "addresses": [],
+     "hash": "53b0a58b1f2bb25abbb4d236501d88c1a3a0fe6d91770c01cf52f8114eac7a61",
+     "matches": [
+      {
+       "rolling": true,
+       "start": "2026-11-11",
+       "quote": "모집기간) 2026. 11. 11.(수) ~ 잔여석 입주 완료 시까지"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "original": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/view.do?notAncmtMgtNo=52606",
+   "references": [
+    {
+     "board": "서구",
+     "url": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/view.do?notAncmtMgtNo=52606",
+     "period": "",
+     "conflict": false
+    }
+   ],
+   "geo": [
+    {
+     "x": -2957,
+     "y": 8226,
+     "outline": false,
+     "key": "geof9d28af0179c",
+     "address": "서구 정림동로7번길 28-12",
+     "name": "서구 창업허브",
+     "room": "접수 조건은 원문 확인"
+    }
+   ]
+  },
+  {
+   "id": "portal-718",
+   "title": "2026년 대전테크노파크 글로벌R&D센터 입주기업 상시모집 공고",
+   "org": "대전테크노파크",
+   "board": "기업마당",
+   "postPeriod": "2026-10-20 ~",
+   "applyPeriod": "",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000718",
+   "hints": [
+    "신청기간 : 2026. 10. 19.(월) ~ 공실 소진 시까지",
+    "상시 모집"
+   ],
+   "addresses": [
+    "유성구 테크노2로 199",
+    "유성구 테크노2로 187"
+   ],
+   "docs": [
+    {
+     "name": "2026년 대전테크노파크 글로벌R&D센터 입주기업 상시모집 공고.pdf",
+     "format": "PDF",
+     "addresses": [
+      "유성구 테크노2로 187"
+     ],
+     "hash": "dd69978f43f04e7e4d4fa55ef57fcb3ba937a4296255e893ac72308827940fb2",
+     "matches": [
+      {
+       "rolling": true,
+       "start": "2026-10-19",
+       "quote": "모집기간 : 2026. 10. 19.(월) ~ 공실 소진 시까지"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "geo": [
+    {
+     "x": 658,
+     "y": -4794,
+     "outline": true,
+     "key": "geo492ebeaa9621",
+     "address": "유성구 테크노2로 199",
+     "name": "미건테크노월드 1차",
+     "room": "접수 조건은 원문 확인"
+    },
+    {
+     "x": 516,
+     "y": -4888,
+     "outline": true,
+     "key": "geod0854083500b",
+     "address": "유성구 테크노2로 187",
+     "name": "미건테크노월드 2차",
+     "room": "접수 조건은 원문 확인"
+    }
+   ]
+  },
+  {
+   "id": "portal-674",
+   "title": "2026년 제2차 여성기업종합지원센터 대전센터 여성 BI 신규 입주기업 모집공고",
+   "org": "여성기업종합지원센터 대전센터",
+   "board": "기업마당",
+   "postPeriod": "2026-09-30 ~",
+   "applyPeriod": "2026-09-23 ~ 2026-10-23",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000674",
+   "hints": [
+    "신청기간 : 2026년 9월 23일(수) ~ 2026년 10월 23일(금)"
+   ],
+   "addresses": [
+    "유성구 테크노2로 187"
+   ],
+   "docs": [],
+   "original": "https://www.wbiz.or.kr/notice/bizDetail.do?bbsId=BBS_0002&nttId=1066&authFlag=&pageIndex=1&searchOp6=&searchCnd=0&searchWrd="
+  },
+  {
+   "id": "portal-672",
+   "title": "2026년 5차 대전창업허브 및 대전소셜벤처캠퍼스 입주기업 모집 공고",
+   "org": "대전창조경제혁신센터",
+   "board": "기업마당",
+   "postPeriod": "2026-09-29 ~",
+   "applyPeriod": "2026-09-23 ~ 2026-10-13 16:00",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000672",
+   "hints": [
+    "신청기간 : 2026. 9. 23.(수) ~ 10. 13.(화) 16:00"
+   ],
+   "addresses": [
+    "중구 중앙로 101",
+    "중구 중앙로 118"
+   ],
+   "docs": [
+    {
+     "name": "붙임1. 2026년 제5차 대전창업허브 및 대전소셜벤처캠퍼스 입주기업 모집공고.hwp",
+     "format": "HWP",
+     "addresses": [
+      "중구 중앙로 101",
+      "중구 중앙로 118"
+     ],
+     "hash": "33034c5991065eb48512398dfde729c0ea94512142bcc88de1cf3aa414db9eb1",
+     "matches": [
+      {
+       "start": "2026-09-23",
+       "end": "2026-10-13",
+       "time": "16:00",
+       "quote": "접수기간) 2026. 9. 23.(수) ~ 10. 13.(화) 16:00"
+      }
+     ],
+     "status": "확인"
+    },
+    {
+     "name": "붙임2. 2026년 제5차 대전창업허브 및 대전소셜벤처캠퍼스 입주기업 모집공고(붙임).pdf",
+     "format": "PDF",
+     "addresses": [
+      "중구 중앙로 101",
+      "중구 중앙로 118"
+     ],
+     "hash": "daa6502dd8ea592e28477639eec22f2e1586301325bfd4c10f01b5dda10ab46b",
+     "matches": [],
+     "status": "기간 미확인"
+    }
+   ],
+   "original": "https://ccei.creativekorea.or.kr/daejeon/allim/allim_view.do?no=16317&div_code=1&rnum=344&pn=1&kind=my&sPtime=now&sMenuType=&pagePerContents=8&cmntySeqNum=&menuSeqNum=&storyList=&table_title=&sdate=&edate=&title=&contents="
+  },
+  {
+   "id": "portal-653",
+   "title": "2026년 3차 대전창업성장캠퍼스 입주기업 모집 공고",
+   "org": "대전테크노파크",
+   "board": "기업마당",
+   "postPeriod": "2026-09-17 ~",
+   "applyPeriod": "2026-09-14 ~ 2026-10-02 17:00",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000653",
+   "hints": [
+    "신청기간 : 2026.09.14.(월) ~ 2026.10.02.(금) 17:00"
+   ],
+   "addresses": [],
+   "docs": []
+  },
+  {
+   "id": "portal-605",
+   "title": "2026년 제3차 대전 팁스타운 입주기업 모집 공고",
+   "org": "창업진흥원",
+   "board": "기업마당",
+   "postPeriod": "2026-08-31 ~",
+   "applyPeriod": "2026-09-01 ~ 2026-09-28 16:00",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000605",
+   "hints": [
+    "신청기간 : 2026.9.1.(화) ~ 2026.9.28.(월) 16시"
+   ],
+   "addresses": [
+    "유성구 대학로 99"
+   ],
+   "docs": [
+    {
+     "name": "(붙임) 2026년 제3차 대전 팁스타운 입주기업 모집 공고.pdf",
+     "format": "PDF",
+     "addresses": [
+      "유성구 대학로 99"
+     ],
+     "hash": "2ab5114d4bd381a7b87a3af1bf99c9678307a74e2002912b2faeced0aab691a3",
+     "matches": [
+      {
+       "start": "2026-09-01",
+       "end": "2026-09-28",
+       "time": "16:00",
+       "quote": "접수 기간 : 2026.9.1.(화) ~ 2026.9.28.(월) 16시"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "original": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=178981"
+  },
+  {
+   "id": "portal-600",
+   "title": "대전산업단지 청년창업임대공장 입주자 모집 공고",
+   "org": "대전산업단지관리공단",
+   "board": "기업마당",
+   "postPeriod": "2026-08-27 ~",
+   "applyPeriod": "",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000600",
+   "hints": [
+    "신청기간 : 2026. 08. 19.(수) ~ 상시접수",
+    "상시 모집"
+   ],
+   "addresses": [
+    "대덕구 대화로150번길 113"
+   ],
+   "docs": [
+    {
+     "name": "260819 리팩토리대전 임대공고문.pdf",
+     "format": "PDF",
+     "addresses": [
+      "대덕구 대화로150번길 113"
+     ],
+     "hash": "d108ebef9d457f15eab24816b2fca9b9c30e4958739c7bad0fd2dd714f8605e5",
+     "matches": [
+      {
+       "rolling": true,
+       "start": "2026-08-19",
+       "quote": "입주신청서 접수 서류 검토 및입주심의 호실배정 및입주선정통보 임대차계약 체결 입주 2026. 8. 19~ 상시 (09:00~17:00)"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "superseded": "portal-843"
+  },
+  {
+   "id": "portal-594",
+   "title": "2026년 2차 대전디자인진흥원 입주기업 모집 재공고",
+   "org": "대전디자인진흥원",
+   "board": "기업마당",
+   "postPeriod": "2026-08-25 ~",
+   "applyPeriod": "2026-09-03 ~ 2026-09-04 18:00",
+   "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000594",
+   "hints": [
+    "신청기간 : 2026. 9. 3.(목) 10:00 ~ 9. 4.(금) 18:00"
+   ],
+   "addresses": [
+    "유성구 테크노중앙로 227"
+   ],
+   "docs": [
+    {
+     "name": "2026년_대전디자인진흥원_2차_입주기업_모집_재공고.pdf",
+     "format": "PDF",
+     "addresses": [
+      "유성구 테크노중앙로 227"
+     ],
+     "hash": "147c0542eb45398d9d30a4cba64e3ddce95e246bc0342429eb6d2828273269d4",
+     "matches": [
+      {
+       "start": "2026-09-03",
+       "end": "2026-09-04",
+       "time": "18:00",
+       "quote": "신청기간: 2026. 9. 3.(목) 10:00 ~ 9. 4.(금) 18:00"
+      }
+     ],
+     "status": "확인"
+    }
+   ],
+   "original": "https://www.didp.or.kr/notification_notice/view/id/2765#u"
+  },
+  {
+   "id": "source-046e16f16853b2",
+   "org": "서구",
+   "board": "서구",
+   "title": "「서구 창업허브센터」 입주기업 모집 공고",
+   "url": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/view.do?notAncmtMgtNo=51139",
+   "postPeriod": "2026-06-30 ~ 2026-07-14",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "id": "source-24fed56f275aba",
+   "org": "산업단지관리공단",
+   "board": "산업단지관리공단",
+   "title": "[임대] 대전산업단지 청년창업임대공장 입주자 모집공고",
+   "url": "https://djic.or.kr/bbs/board.php?bo_table=business2&wr_id=46",
+   "postPeriod": "2026-08-19 ~",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "id": "source-253bb7b340533c",
+   "org": "서구",
+   "board": "서구",
+   "title": "청춘정거장 창업공간 입주기업 모집 공고",
+   "url": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/view.do?notAncmtMgtNo=22769",
+   "postPeriod": "2019-07-17 ~ 2019-07-31",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "id": "source-280b73f1533eed",
+   "org": "서구",
+   "board": "서구",
+   "title": "「서구 창업허브센터」 입주기업 모집 공고",
+   "url": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/view.do?notAncmtMgtNo=50403",
+   "postPeriod": "",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "id": "source-3150361737fb83",
+   "org": "콘텐츠기업지원센터",
+   "board": "콘텐츠기업지원센터",
+   "title": "32 공지사항 2026 대전콘텐츠기업지원센터 2회차 개별.공용 입주실 모집공고",
+   "url": "https://dcon.dicia.or.kr/boards/notices/32",
+   "postPeriod": "",
+   "applyPeriod": "2026-07-08 ~ 2026-07-21 16:00",
+   "hints": [
+    "접수 기간 2026년 07월 08일 (수) 09:00 ~ 2026년 07월 21일 (화) 16:00"
+   ],
+   "addresses": [],
+   "docs": []
+  },
+  {
+   "id": "source-38a95eac7e8a6c",
+   "org": "충남대 미래창업원",
+   "board": "충남대 미래창업원",
+   "title": "충남대학교 창업보육센터(용산동) 신규 입주기업 수시 모집공고",
+   "url": "https://startup.cnu.ac.kr/startup/community/notice.do?mode=view&articleNo=569642",
+   "postPeriod": "",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [
+    {
+     "name": "1. 충남대학교 창업보육센터(용산동) 신규 입주기업 수시 모집 공고.pdf",
+     "format": "PDF",
+     "addresses": [],
+     "hash": "20cc471a111f2dfae082b044076058c43c2c212ac9ca15093996489e0bcbdb84",
+     "matches": [],
+     "status": "기간 미확인"
+    }
+   ],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "id": "source-6cfea2aececd8a",
+   "org": "서구",
+   "board": "서구",
+   "title": "「수밋들 상생협력상가」입주기업 모집 공고",
+   "url": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/view.do?notAncmtMgtNo=49576",
+   "postPeriod": "2026-02-23 ~ 2026-03-04",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "id": "source-c83d6ee9eaa7bc",
+   "org": "산업단지관리공단",
+   "board": "산업단지관리공단",
+   "title": "[임대] 대전산업단지 청년창업임대공장 입주자 모집공고",
+   "url": "https://djic.or.kr/bbs/board.php?bo_table=business2&wr_id=45",
+   "postPeriod": "2026-07-31 ~",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "id": "source-d4bd6e39741e63",
+   "org": "충남대 미래창업원",
+   "board": "충남대 미래창업원",
+   "title": "2026년 2차 충남대학교 창업보육센터 입주기업 모집공고",
+   "url": "https://startup.cnu.ac.kr/startup/community/notice.do?mode=view&articleNo=592126",
+   "postPeriod": "",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [
+    {
+     "name": "붙임1. 2026년 2차 창업보육센터 입주기업 모집 공고.hwp",
+     "format": "HWP",
+     "addresses": [],
+     "hash": "09a8ba14dbb8445fe8234e8288fb3755c0b94c195dd5751012f041c2b892f8de",
+     "matches": [
+      {
+       "start": "2026-07-20",
+       "end": "2026-07-31",
+       "time": null,
+       "quote": "신청기간: 2026. 7. 20.(월) ~ 7. 31.(금)"
+      }
+     ],
+     "status": "확인"
+    }
+   ]
+  },
+  {
+   "id": "source-d87cbfb64e3c46",
+   "org": "서구",
+   "board": "서구",
+   "title": "「서구 창업허브센터」 입주기업 추가모집 공고",
+   "url": "https://www.seogu.go.kr/prog/saeolGosi/GOSI/kor/sub04_02_01/view.do?notAncmtMgtNo=51716",
+   "postPeriod": "2026-08-25 ~ 2026-09-08",
+   "applyPeriod": "",
+   "hints": [],
+   "addresses": [],
+   "docs": [],
+   "reviewReason": "접수 근거 확인 필요"
+  },
+  {
+   "board": "원문 직접 대조",
+   "verifiedOn": "2026-12-18",
+   "postPeriod": "",
+   "hints": [],
+   "id": "review-belt-183091",
+   "title": "과학벨트지원센터 입주자 모집 공고",
+   "org": "연구개발특구진흥재단",
+   "url": "https://www.innopolis.or.kr/fileDownload?fileDownType=C&fileId=2&paramMenuId=MENU00318&titleId=183091#page=1",
+   "applyPeriod": "2026-11-18 ~ 2026-12-18 18:00",
+   "addresses": [
+    "유성구 과학샛길로 130"
+   ],
+   "docs": [
+    {
+     "format": "PDF",
+     "name": "과학벨트지원센터 모집 요약본 · 직접 대조",
+     "matches": [
+      {
+       "start": "2026-11-18",
+       "end": "2026-12-18",
+       "time": "18:00",
+       "quote": "모집기간 2026. 11.18.(수) ~ 12. 18.(금) 18:00"
+      }
+     ],
+     "status": "확인"
+    }
+   ]
+  },
+  {
+   "board": "원문 직접 대조",
+   "verifiedOn": "2026-12-18",
+   "postPeriod": "",
+   "hints": [
+    "공고 제목에 12/30까지 명시 · 접수 시각은 기관 확인"
+   ],
+   "id": "review-science-53443",
+   "title": "사이언스센터 입주기관(기업) 모집공고",
+   "org": "연구개발특구진흥재단",
+   "url": "https://www.innopolis.or.kr/board/view?linkId=53443&menuId=MENU00318",
+   "applyPeriod": "2026-12-30",
+   "docs": []
   }
  ]
 }

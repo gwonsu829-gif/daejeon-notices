@@ -6,7 +6,7 @@ const MAX_PAGES = 5; // 안전장치: 대전·접수 중 공고는 보통 100건
 const ymd = s => /^\d{8}$/.test(s || '') ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : '';
 
 // 입주할 공간을 모집하는 공고일 가능성이 있는 것만 남긴다(최종 판단은 deadline.mjs 의 classify)
-export const isSpace = d => /대전/.test(d.supt_regin || '') && (d.supt_biz_clsfc === '시설ㆍ공간ㆍ보육' || /입주|입점/.test(d.biz_pbanc_nm || ''));
+export const isSpace = d => /대전/.test(d.supt_regin || '') && (d.supt_biz_clsfc === '시설ㆍ공간ㆍ보육' || /입주|입점|입실|공실|보육실|창업공간|잔여호실|임대공장/.test(d.biz_pbanc_nm || ''));
 
 // API 한 줄 → 이 프로젝트의 공고 모양. 담당자 전화번호(prch_cnpl_no)는 옮기지 않는다.
 export function toNotice(d) {

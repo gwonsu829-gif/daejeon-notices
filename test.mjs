@@ -2,10 +2,47 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parsePeriod, classify, arrange } from './public/deadline.mjs';
+import { parsePeriod, classify, arrange, changes } from './public/deadline.mjs';
+test('원자료 변경은 새 공고 및 접수기간만 비교한다',()=>{
+  const prior=[{id:'x',applyPeriod:'12월 18일'},{id:'y'},{id:'z'}];
+  const next=[{id:'y'},{id:'x',applyPeriod:'12월 21일'},{id:'w'}];
+  const diff=changes(prior,next);
+  assert.deepEqual(diff.map(r=>r.kind),['접수기간 변경','신규']);
+  assert.equal(diff[0].from,'12월 18일');
+  assert.equal(changes(next,next).length,0);
+});
 import { parseBizList, parseRelList } from './parse.mjs';
 import { isAllowed } from './robots.mjs';
 import { isSpace, toNotice } from './kstartup.mjs';
+import {scan,links} from './attachments.mjs';
+test('신청기간만 추출하고 입주 종료일과 결과일을 배제한다',()=>{
+ const r=scan('입주기간 2026.12.18 ~ 2027.12.31 신청기간 : 2026.12.07.(월) ~ 12.18.(금) 14:00까지 결과발표 12.30.');
+ assert.equal(r.length,1);
+ assert.equal(r[0].time,'14:00');
+ assert.equal(r[0].end,'2026-12-18');
+ assert.equal(scan('지원기간 2026-12-01 ~ 2027-01-01').length,0);
+});
+test('문서와 목록이 충돌할 때 날짜를 단정하지 않는다',()=>{
+ const n=N({applyPeriod:'2026-12-07 ~ 2026-12-18',docs:[{matches:scan('모집기간 : 2026.12.07 ~ 12.18 14:30')}]});
+ assert.equal(classify(n,at('2026-12-18T14:29')).endTime,'14:30');
+ assert.equal(classify(n,at('2026-12-18T14:30')).bucket,'closed');
+ assert.equal(classify({...n,applyPeriod:'2026-12-07 ~ 2026-12-19'},at('2026-12-17T10:00')).bucket,'unknown');
+ assert.equal(classify({...n,applyPeriod:'2026-12-07 ~ 2026-12-18 13:00'},at('2026-12-17T10:00')).bucket,'unknown');
+});
+test('안녕센터 첨부 문구는 날짜 없는 상시 모집',()=>{
+ const n=N({docs:[{matches:scan('신청 기간 입주자 모집 완료 시까지 상시 모집')}]});
+ assert.equal(classify(n).bucket,'rolling');
+ assert.equal(classify(n).deadline,undefined);
+});
+test('신청서와 외부 링크는 자동 다운로드하지 않는다',()=>{
+ const a=(href,name)=>'<a href="'+href+'"><img alt="file"><span>'+name+'</span></a>';
+ const path='/pmsdownload?id=151';
+ assert.equal(links(a(path,'신청서.hwp')+a('https://example.com','공고.pdf')+a(path,'모집공고.hwp')).length,1);
+});
+test('같은 공고의 첨부 시각 변경을 감지한다',()=>{
+ const n=t=>({id:'1',docs:[{matches:scan('접수기간 2026-12-11 ~ 12.18 '+t)}]});
+ assert.equal(changes([n('14:30')],[n('15:00')])[0].kind,'첨부기간 변경');
+});
 
 test('공식 자료(K-Startup) 한 줄을 공고 모양으로 바꾼다 — 2026-12-17에 실제로 받은 줄(전화번호 칸만 가짜 값)', () => {
   const d = { biz_pbanc_nm: '2027년 대전광역시 서구 청년창업지원센터 입주기업 1차 모집 공고', pbanc_ntrp_nm: '대전서구청년창업지원센터', pbanc_sn: 179966,
@@ -45,10 +82,10 @@ test('마감 당일: 18시 마감이면 17시엔 접수 중, 18시엔 마감', (
   assert.equal(classify(n, at('2026-12-17T18:00')).bucket, 'closed');
 });
 
-test('00시는 "시각 안 적음"으로 보고 그날 끝까지 접수 중으로 둔다', () => {
+test('00시는 실제 종료 시각을 알 수 없어 당일 확인 대상으로 둔다', () => {
   const n = N({ applyPeriod: '2026-10-29 09시 ~ 2026-12-31 00시' });
   const c = classify(n, at('2026-12-31T15:00'));
-  assert.equal(c.bucket, 'open');
+  assert.equal(c.bucket, 'unknown');
   assert.equal(c.hour, null);
   assert.ok(c.flags.some(f => f.includes('마감 시각')));
   assert.equal(classify(n, at('2027-01-01T00:10')).bucket, 'closed');
@@ -60,18 +97,18 @@ test('한국 시간 자정 무렵에도 남은 날 계산이 하루 밀리지 �
   assert.equal(classify(n, at('2026-12-17T23:30')).dday, 14);
 });
 
-test('상시·잔여호실·선착순·6개월 넘는 접수는 마감순 줄에 세우지 않는다', () => {
+test('상시 표현을 분리하고 기간의 길이만으로 상시 판정하지 않는다', () => {
   const now = at('2026-12-17T10:00');
   assert.equal(classify(N({ title: '혁신타운 입주기업 모집 공고(잔여호실 문의)', applyPeriod: '2025-05-19 00시 ~ 2026-12-31 23시' }), now).bucket, 'rolling');
-  assert.equal(classify(N({ applyPeriod: '2026-06-19 00시 ~ 2027-12-31 00시' }), now).bucket, 'rolling'); // 560일
+  assert.equal(classify(N({ applyPeriod: '2026-06-19 00시 ~ 2027-12-31 00시' }), now).bucket, 'open'); // 560일
   assert.equal(classify(N({ applyPeriod: '2026-12-01 09시 ~ 2026-12-31 18시', hints: ['신청기간 : 2026년 12월 1일부터 ∼ 모집 시까지'] }), now).bucket, 'rolling');
   assert.equal(classify(N({ applyPeriod: '2026-12-01 09시 ~ 2026-12-31 18시' }), now).bucket, 'open');
 });
 
-test('접수기간이 없으면 공고기간을 쓰되 경고를 붙인다', () => {
+test('공고기간만 있으면 마감일을 추측하지 않는다', () => {
   const c = classify(N({ postPeriod: '2026-12-01 ~ 2026-12-24' }), at('2026-12-17T10:00'));
-  assert.equal(c.basis, '공고기간');
-  assert.equal(c.deadline, '2026-12-24');
+  assert.equal(c.bucket, 'unknown');
+  assert.equal(c.deadline, undefined);
   assert.ok(c.flags.some(f => f.includes('공고기간 끝 날짜')));
 });
 
@@ -131,6 +168,31 @@ test('수집한 자료 대조: 사업공고는 내 계산이 사이트의 진행
     const c = classify(n, when);
     if (c.bucket === 'excluded') continue;
     assert.equal(c.bucket === 'closed', n.siteStatus === '마감', `${n.title}: 나=${c.bucket} 사이트=${n.siteStatus}`);
-    if (n.siteDday) assert.equal('D-' + c.dday, n.siteDday.replace('D-DAY', 'D-0'), n.title);
+    if (n.siteDday) assert.equal('D-' + (c.listedDays ?? c.dday), n.siteDday.replace('D-DAY', 'D-0'), n.title);
   }
+});
+test('본문에서 호실별 기간 추출, 마지막 분과 종료 정각 구분',()=>{
+ const sample=JSON.parse(readFileSync('docs/대조자료.json','utf8'))[0];
+ for(const [time,count] of [['08-19T17:59',2],['08-19T18:00',1],['09-11T17:59',1],['09-11T18:00',0]]){
+   const a=arrange([sample],at('2026-'+time));
+   assert.equal(a.open.length,count);
+   assert.equal(a.closed.length,2-count);
+ }
+});
+test('다른 기관의 동일 제목을 묶지 않고 분 단위 순서 유지',()=>{
+ const arr=['14:40','14:15','14:15'].map((time,i)=>N({org:'대전'+i,applyPeriod:'2026-12-01 ~ 2026-12-18 '+time}));
+ const a=arrange(arr,at('2026-12-18T14:10'));
+ assert.deepEqual(a.open.map(n=>n.endTime),['14:15','14:15','14:40']);
+});
+test('신청 전, 잘못된 날짜, 충돌하는 본문 마감',()=>{
+ const now=at('2026-12-18T08:59');
+ assert.equal(classify(N({applyPeriod:'2026-12-18 09:00 ~ 2026-12-18 14:00'}),now).bucket,'upcoming');
+ assert.equal(classify(N({applyPeriod:'2027-02-29'}),now).bucket,'unknown');
+ assert.equal(arrange([N({applyPeriod:'2026-12-18 ~ 2026-12-21',hints:['신청기간 : 2026.12.18 ~ 12.20 14:00까지']})],now).unknown.length,1);
+});
+test('서구 14시 대조값은 기간 변경 시 무효',()=>{
+ const n=N({id:'ks-179966',title:'2027년 대전광역시 서구 청년창업지원센터 입주기업 1차 모집 공고',applyPeriod:'2026-12-07 ~ 2026-12-18'});
+ const now=at('2026-12-18T14:00');
+ assert.equal(classify(n,now).bucket,'closed');
+ assert.equal(classify({...n,applyPeriod:'2026-12-07 ~ 2026-12-20'},now).manual,false);
 });
