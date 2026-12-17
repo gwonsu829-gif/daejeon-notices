@@ -484,3 +484,16 @@ html[data-view=orgs] #origin span{display:none}
 html[data-view=list] :is(#feed nav,.mobileFilter){display:none}
 html[data-view=list] #feed .bar input{flex:1;max-width:none}
 main{min-height:calc(100vh - 190px)}
+/* 달력 페이지: 화면을 꽉 채우는 큰 달력 */
+.day .ttl{display:none}
+html[data-view=cal] #cal .day{min-height:clamp(64px,calc((100vh - 350px)/3),200px);align-content:start}
+html[data-view=cal] #cal[data-full=true] .day{min-height:clamp(64px,calc((100vh - 350px)/6),200px)}
+html[data-view=cal] #cal .day .num{font-size:17px}
+html[data-view=cal] #cal .day .cnt{font-size:14px}
+@media (min-width:900px){html[data-view=cal] #cal .day .ttl{display:block;margin-top:5px;font-size:12.5px;font-weight:600;line-height:1.35;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;color:var(--ink)}
+ html[data-view=cal] #cal[data-full=true] .day .ttl:nth-of-type(n+4){display:none}}
+@media (max-width:680px){html[data-view=cal] #cal .day,html[data-view=cal] #cal[data-full=true] .day{min-height:clamp(60px,calc((100vh - 420px)/6),110px)}}
+html[data-view=cal] #cal .calGrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+html[data-view=cal] #cal .day{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0}
+html[data-view=cal] #cal .day .cnt{margin-top:8px}
+@media (max-width:680px){html[data-view=cal] #cal .day{min-height:clamp(60px,calc((100vh - 430px)/3),150px)}html[data-view=cal] #cal .day .num{font-size:15px;white-space:nowrap;letter-spacing:-.04em}}

@@ -98,7 +98,7 @@ function calendar(a,day){
    const dd=list[0]?.dday;
    const c=el('button','day'+(date===day?' today':'')+(date<day?' past':'')+(list.length?(dd===0?' d0':dd<=7?' d7':' dl'):'')+(date===pickDay?' picked':''));
    c.append(el('span','num',!calFull&&(d===1||date===dates[0])?m+'/'+d:d));
-   if(list.length){c.append(el('span','cnt',list.length+'건'));c.onclick=()=>{pickDay=pickDay===date?'':date;active='all';size=10;morph(()=>render(true));if(pickDay)go('#feed')}}
+   if(list.length){c.append(el('span','cnt',list.length+'건'));for(const n of list.slice(0,3))c.append(el('span','ttl',(n.endTime?n.endTime+' ':'')+(n.org||n.board)));c.onclick=()=>{pickDay=pickDay===date?'':date;active='all';size=10;morph(()=>render(true));if(pickDay)go('#feed')}}
    else c.disabled=true;
    c.setAttribute('aria-label',m+'월 '+d+'일'+(list.length?' 마감 '+list.length+'건':''));
    if(date===pickDay)c.setAttribute('aria-pressed','true');
@@ -106,7 +106,7 @@ function calendar(a,day){
  }
  const note=el('p','calNote');
  note.append(el('i','k0','오늘'),el('i','k7','7일 안'),el('i','kl','그 뒤'),el('span','','날짜를 누르면 그날 마감 공고만 보여요 · 상시 모집 '+a.rolling.length+'곳은 마감일이 없어 달력에 없어요'));
- document.querySelector('#cal').replaceChildren(head,grid,note);
+ document.querySelector('#cal').dataset.full=calFull;document.querySelector('#cal').replaceChildren(head,grid,note);
 }
 const feed=$('#feed'), warn=el('div','warn'), bar=el('div','bar'), nav=el('nav'), search=el('input');
 nav.setAttribute('aria-label','모집 상태');
