@@ -24,7 +24,7 @@ const say=t=>{(document.querySelector('dialog[open]')||document.body).append(toa
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 화면을 바꿀 때 부드럽게 이어 주기(지원 브라우저만, 움직임 줄이기 설정이면 바로 바꿈)
 const morph=f=>document.startViewTransition&&!reduce()?document.startViewTransition(f):f();
-// 아직 없는 기능은 '곧 나올 기능' 캡슐 안에 접어 둔다(누르면 펼쳐짐)
+// 아직 없는 기능은 '추가되면 좋을 기능' 캡슐 안에 접어 둔다(누르면 펼쳐짐)
 const soonBox=document.querySelector('#soon'),soonToggle=document.querySelector('#soonToggle');
 const setSoon=open=>{soonBox.classList.toggle('open',open);soonToggle.setAttribute('aria-expanded',String(open))};
 soonToggle.onclick=()=>setSoon(!soonBox.classList.contains('open'));
