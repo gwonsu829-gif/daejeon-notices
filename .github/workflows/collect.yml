@@ -28,6 +28,8 @@ jobs:
         with:
           node-version: 24
       - run: node collect.mjs
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }} # 공공데이터포털 열쇠. 비어 있으면 공식 자료만 건너뛴다
       - run: node --test test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

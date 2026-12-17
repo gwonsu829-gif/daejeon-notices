@@ -5,6 +5,23 @@ import { readFileSync } from 'node:fs';
 import { parsePeriod, classify, arrange } from './public/deadline.mjs';
 import { parseBizList, parseRelList } from './parse.mjs';
 import { isAllowed } from './robots.mjs';
+import { isSpace, toNotice } from './kstartup.mjs';
+
+test('공식 자료(K-Startup) 한 줄을 공고 모양으로 바꾼다 — 2026-12-17에 실제로 받은 줄(전화번호 칸만 가짜 값)', () => {
+  const d = { biz_pbanc_nm: '2027년 대전광역시 서구 청년창업지원센터 입주기업 1차 모집 공고', pbanc_ntrp_nm: '대전서구청년창업지원센터', pbanc_sn: 179966,
+    pbanc_rcpt_bgng_dt: '20261207', pbanc_rcpt_end_dt: '20261218', rcrt_prgs_yn: 'Y', supt_biz_clsfc: '시설ㆍ공간ㆍ보육', supt_regin: '대전', prch_cnpl_no: '0420000000',
+    detl_pg_url: 'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179966' };
+  assert.equal(isSpace(d), true);
+  assert.equal(isSpace({ ...d, supt_regin: '전국' }), false);
+  assert.equal(isSpace({ ...d, supt_biz_clsfc: '멘토링ㆍ컨설팅ㆍ교육', biz_pbanc_nm: 'AI 활용 창업교육' }), false);
+  const n = toNotice(d);
+  assert.equal(n.id, 'ks-179966');
+  assert.equal(n.applyPeriod, '2026-12-07 ~ 2026-12-18');
+  assert.equal(JSON.stringify(n).includes('0420000000'), false); // 전화번호는 옮기지 않는다
+  const c = classify(n, new Date('2026-12-17T12:00:00+09:00'));
+  assert.deepEqual([c.bucket, c.deadline, c.dday, c.basis], ['open', '2026-12-18', 1, '접수기간']);
+  assert.equal(toNotice({ ...d, pbanc_rcpt_end_dt: null }).applyPeriod, '2026-12-07 ~'); // 끝이 없으면 마감 모름
+});
 
 const at = s => new Date(s + '+09:00'); // 한국 시간으로 "지금"을 정한다
 const N = (o = {}) => ({ title: '창업보육실 입주기업 모집공고', org: '대전일자리경제진흥원', applyPeriod: '', postPeriod: '', ...o });

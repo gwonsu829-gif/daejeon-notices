@@ -101,10 +101,11 @@ try {
   fold(app, `마감이 지난 공고 ${a.closed.length}건 (다음 모집 시기를 짐작할 때)`, a.closed.map(n => [nice(n.deadline), n, n.org]));
   fold(app, `목록에서 뺀 글 ${a.excluded.length}건 (잘못 뺐는지 확인용)`, a.excluded.map(n => [n.reason, n, n.org]));
   document.getElementById('foot').append(
-    `출처: 대전일자리경제진흥원 누리집의 사업공고·유관기관공고 게시판에서 '입주'로 검색한 ${data.notices.length}건. `,
+    `출처: ① 대전일자리경제진흥원 누리집의 사업공고·유관기관공고 게시판에서 '입주'로 검색한 ${data.notices.filter(n => n.board !== 'K-Startup').length}건 `,
+    `② 창업진흥원 K-Startup 공개 자료(공공데이터포털)의 대전 지역 접수 중 공고 가운데 공간 관련 ${data.notices.filter(n => n.board === 'K-Startup').length}건. `,
     `다시 올라온 같은 공고 ${a.merged}건은 묶었습니다. `,
     '이 화면은 기관이 만든 것이 아니며, 신청 전에는 꼭 원문과 첨부 파일을 확인하세요. ',
-    '대전테크노파크·대전정보문화산업진흥원·대전창조경제혁신센터 게시판은 robots.txt 가 수집을 금지해 직접 가져오지 않았습니다.');
+    '대전테크노파크·대전정보문화산업진흥원·대전창조경제혁신센터 게시판은 robots.txt 가 수집을 금지해 직접 가져오지 않았습니다. 이 기관들의 공고는 위 두 출처에 실린 것만 보입니다.');
 } catch (e) {
   document.getElementById('meta').textContent = '자료를 불러오지 못했습니다: ' + e.message;
 }

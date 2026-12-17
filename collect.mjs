@@ -6,6 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { isAllowed } from './robots.mjs';
 import { parseBizList, parseRelList, detailHints } from './parse.mjs';
 import { parsePeriod } from './public/deadline.mjs';
+import { fetchKstartup } from './kstartup.mjs';
 
 const ORIGIN = 'https://www.djbea.or.kr';
 const UA = 'daejeon-notices-student-project/0.1 (+internship assignment; 1 request per 2s)';
@@ -63,9 +64,19 @@ for (const n of live) {
   catch (e) { n.detailError = String(e.message); }
 }
 
+// 공식 창구(K-Startup 공개 자료). 열쇠가 없으면 건너뛰고, 있는데 실패하면 전체를 멈춘다(반쪽 자료를 올리지 않기 위해).
+let kstartup = null;
+const key = (process.env.DATA_GO_KR_KEY || '').trim();
+if (key) {
+  const r = await fetchKstartup(key);
+  kstartup = { received: r.received, kept: r.notices.length };
+  notices.unshift(...r.notices); // 같은 공고가 양쪽에 있으면 접수기간이 있는 공식 자료를 남긴다
+  console.log(`  K-Startup 공식 자료: 대전·접수 중 ${r.received}건 중 공간 관련 ${r.notices.length}건`);
+} else console.log('  K-Startup 공식 자료: 열쇠(DATA_GO_KR_KEY)가 없어 건너뜀');
+
 writeFileSync('public/notices.json', JSON.stringify({
   fetchedAt: new Date().toISOString(),
-  source: { site: ORIGIN, keyword: KEYWORD, boards: ['사업공고', '유관기관공고'], requests, gapMs: GAP_MS },
+  source: { site: ORIGIN, keyword: KEYWORD, boards: ['사업공고', '유관기관공고'], requests, gapMs: GAP_MS, kstartup },
   notices,
 }, null, 1));
-console.log(`끝: ${notices.length}건 저장(상세 ${live.length}건), 요청 ${requests}번`);
+console.log(`끝: ${notices.length}건 저장(상세 ${live.length}건), 진흥원 요청 ${requests}번`);
