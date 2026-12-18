@@ -117,7 +117,7 @@ export function createAtlas(read){
  }
  function move(turn=0,factor=1,start=false){
   cancelAnimationFrame(frame);
-  const from=angle+(start?-.13:0),to=angle+turn,old=zoom*(start?.82:1),end=Math.max(.65,Math.min(2.5,zoom*factor)),time=performance.now();
+  const from=angle+(start?-.13:0),to=angle+turn,old=zoom*(start?.82:1),end=Math.max(site?.id==='portal-843' ? .36 : .65,Math.min(2.5,zoom*factor)),time=performance.now();
   function step(t){
    const u=reduce.matches?1:1-Math.pow(1-Math.min(1,(t-time)/390),3);
    angle=from+(to-from)*u;zoom=old+(end-old)*u;draw();
@@ -128,6 +128,7 @@ export function createAtlas(read){
 
  async function show(i,overview=false){
   const rev=++version;
+  if(!reduce.matches&&site&&sites[i]!==site)$('place').animate([{opacity:.45,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:240,easing:'ease-out'});
   cancelAnimationFrame(frame);
   wide=overview;site=sites[i];features=[];zoom=1;angle=-.45;
   $('atlas').hidden=false;
@@ -162,6 +163,7 @@ export function createAtlas(read){
    const data=await tile(site.key);
    if(rev!==version)return;
    features=data;
+   if(!site.outline&&site.id==='portal-843')zoom=.45;
    $('scale').textContent=((site.outline||[0,5].includes(site.key))?'건물 윤곽':'주소 위치')+' · 높이 추정';
    move(0,1,true);
   }catch{if(rev===version){$('scale').textContent='건물을 불러오지 못했어요';$('pins').replaceChildren()}}

@@ -5,7 +5,7 @@
 <meta name="description" content="대전 창업공간의 입주 모집을 접수 마감순으로 확인하세요. 상시 모집과 마감 시각이 불확실한 공고를 구분합니다.">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&text=%EC%9E%85%EC%A3%BC%ED%96%88%EC%8A%88&display=swap"><link rel="stylesheet" href="./board.css"><link rel="icon" href="./logo-mark.png">
-<link rel="stylesheet" href="./city.css"></head><body>
+<link rel="stylesheet" href="./city.css"><link rel="stylesheet" href="./paper.css"></head><body>
 <a class="skip" href="#feed">공고 목록으로 건너뛰기</a>
 <aside id="side" aria-label="메뉴">
 <a class="brand sideBrand" href="./"><img src="./logo-mark.png" width="32" height="32" alt="">입주했슈</a>
@@ -17,8 +17,8 @@
 <header><div class="wrap top"><a class="brand" href="./"><img src="./logo-mark.png" width="32" height="32" alt="">입주했슈</a><div class="info"><time id="today"></time><button id="guide">이용 안내 <span>?</span></button></div></div></header>
 <main class="wrap">
 
-<section class="intro"><div class="hero"><div class="heroText"><p class="eyebrow">대전 · 창업공간 입주 모집</p><h1>마감 전에,<br>빈자리를 먼저 찾아요</h1><p class="lead">흩어진 입주 공고를 한곳에 모아 <b>접수 마감이 가까운 순서</b>로 보여 드려요.</p></div><img class="heroArt" src="./art/building.svg" alt="" width="1010" height="771"></div><div id="stats"></div></section>
-<section class="sync"><div><button id="origin" aria-expanded="false" aria-controls="breakdown">공고 출처 <span>⌄</span></button><span id="updated"></span></div>
+<section class="intro"><div class="modelArt" aria-hidden="true"><img src="./office.webp" width="1774" height="887" alt="" fetchpriority="high"></div><div class="story"><div class="ticker"><p class="eyebrow"><span class="srTopic">대전 창업공간 입주 모집</span><span id="topic" aria-hidden="true">대전 창업공간 입주 모집</span></p><button id="pauseTopic" type="button" aria-label="문구 자동 전환 멈추기"></button></div><h1>마감 전에,<br>빈자리를 먼저 찾아요</h1><div id="stats"></div></div></section>
+<div id="viewHead" hidden><div><h1></h1><p></p></div></div><section class="sync"><div><button id="origin" aria-expanded="false" aria-controls="breakdown">공고 출처 <span>⌄</span></button><span id="updated"></span></div>
 <button id="refresh" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span>새로 불러오기</span></button></section>
 <div id="breakdown" hidden></div><div id="message" role="status"></div>
 <div id="feed" tabindex="-1"><p role="status">공고를 불러오고 있어요…</p><div class="placeholder"></div></div>
@@ -32,7 +32,7 @@
 <span id="scale"></span><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
 </div>
 <div id="sheet">
-<img class="mapArt" src="./art/best-place.svg" alt="" width="320" height="200"><div class="edition">입주 공간 지도</div><h2>지금 모집 중인 건물</h2>
+<div class="edition">입주 공간 지도</div><h2>공간 둘러보기</h2>
 <div id="place" aria-live="polite"></div>
 <div class="pager"><button id="prev" aria-label="이전 건물">←</button><span id="pageNum"></span><button id="next" aria-label="다음 건물">→</button><button id="read">공고 보기</button></div>
 </div>
