@@ -15,7 +15,7 @@ export function resolveSites(notices,stamp,now=Date.now()){
  const result=notices.flatMap(n=>places.filter(s=>{
   if(s.key===3||n.id!==s.id||!['open','rolling'].includes(n.bucket)||n.detailError||/종료|마감|취소|중단/.test(n.siteStatus||''))return false;
   if(s.hash&&!n.docs?.some(d=>d.hash===s.hash))return false;
-  if(s.key===4)return n.bucket==='rolling'&&n.siteStatus==='진행중'&&n.applyPeriod==='2026-06-26 ~ 2026-12-31'&&now<Date.parse('2026-12-31T00:00+09:00')&&n.title.includes('한남대학교 캠퍼스혁신파크');
+  if(s.key===4)return n.bucket==='rolling'&&n.siteStatus==='진행중'&&n.deadline==='2026-12-31'&&n.endTime==='16:00'&&now<Date.parse('2026-12-31T16:00+09:00')&&n.title.includes('한남대학교 캠퍼스혁신파크');
   if(s.key===5)return n.bucket==='open'&&n.deadline==='2026-12-18'&&n.endTime==='14:00'&&now<Date.parse('2026-12-18T14:00+09:00');
   if(s.key<2)return n.bucket==='open'&&n.deadline==='2026-12-31'&&now<Date.parse('2026-12-31T00:00+09:00');
   return n.bucket==='rolling'&&n.docs.some(d=>d.matches?.some(m=>m.rolling));
@@ -33,5 +33,11 @@ export function resolveSites(notices,stamp,now=Date.now()){
    else result.push({...s,n,id:n.id});
   }
  }
- return result;
+ const districts={
+ '대덕구 신일동로 105':'신일동','대덕구 신일서로85번길 91':'신일동','동구 비래서로62번길 43':'가양동',
+ '대덕구 한남로 70':'오정동','서구 도안북로 88':'도안동','중구 중앙로 119':'선화동',
+ '대덕구 대화로150번길 113':'대화동','서구 정림동로7번길 28-12':'정림동',
+ '유성구 테크노2로 199':'용산동','유성구 테크노2로 187':'용산동'
+ };
+ return result.map(v=>({...v,dong:districts[v.address]||''}));
 }

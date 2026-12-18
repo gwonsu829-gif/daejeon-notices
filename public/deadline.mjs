@@ -94,8 +94,25 @@ export function reconcile(n){
   const range=p.end ? n.applyPeriod : hit.start+' ~ '+hit.end;
   return {...n,documentFixed:true,readRange:time&&!slot?range.replace(/\s*00(?:시|:00)\s*$/,'')+' '+time:range};
 }
+// K-Startup 상세의 ‘신청방법 및 대상’ 대조일 2026-12-18. 목록 API에는 공고일이 내려온다.
+export function applicationRecord(n){
+ if(n.id==='ks-176566'&&n.org==='한국토지주택공사'&&n.title==='한남대학교 캠퍼스혁신파크 산학연혁신허브 입점기업 모집 공고(A동 교차지원 허용)'&&
+    n.url?.includes('pbancSn=176566')&&['2026-06-26 ~ 2026-12-31','2026-07-13 ~ 2026-12-31'].includes(n.applyPeriod)){
+   return {...n,listedPeriod:n.applyPeriod,applyPeriod:'2026-07-13 10:00 ~ 2026-12-31 16:00',scheduleNote:'K-Startup 상세 신청기간 · 2026.12.18 대조. 6월 26일은 공고일입니다.'};
+ }
+ return n;
+}
+function ongoingTerms(n){
+ const hit=n.docs?.flatMap(d=>d.matches||[]).find(h=>h.rolling&&h.start);
+ const quote=hit?.quote||'';
+ let condition=/공실\s*소진/.test(quote)?'공실 소진 시까지':/잔여석\s*입주/.test(quote)?'잔여석 입주 완료 시까지':'상시 접수';
+ const hours=quote.match(/\d{2}:\d{2}\s*~\s*\d{2}:\d{2}/)?.[0];
+ if(hours)condition+=' · '+hours;
+ if(n.id==='biz-2026-0119'&&n.applyPeriod?.startsWith('2026-06-19')&&n.hints?.some(h=>h.includes('공고 변경 시까지')))return '2026-06-19 ~ 공고 변경 시까지';
+ return hit?.start?hit.start+' ~ '+condition:'';
+}
 export function classify(original, now = new Date()){
-  const n=reconcile(original);
+  const n=reconcile(applicationRecord(original));
   const today = kstDate(now), clock = kstMinute(now);
   const flags=[];
   const who = n.org+' '+n.title;
@@ -116,7 +133,7 @@ export function classify(original, now = new Date()){
     if(n.siteStatus==='마감')return check('기관에서 모집 종료로 표시했습니다.');
     const listed=parsePeriod(n.applyPeriod).end;
     if(listed&&listed<today)return check('상시 모집으로 안내됐지만 게시판의 접수기간은 지났어요.');
-    return {bucket:'rolling',basis:'첨부 공고문',listedDays:listed?days(today,listed):null,flags:['첨부에 상시 모집으로 안내되어 있어요. 잔여 공간을 확인하세요.']};
+    return {bucket:'rolling',schedule:ongoingTerms(n),basis:'첨부 공고문',listedDays:listed?days(today,listed):null,flags:['첨부에 상시 모집으로 안내되어 있어요. 잔여 공간을 확인하세요.']};
   }
   const range=n.readRange||n.applyPeriod||'';
   const hay=[n.title,range,...(n.hints||[])].join(' ');
@@ -155,7 +172,7 @@ export function arrange(notices,now=new Date()){
   const out={open:[],rolling:[],unknown:[],upcoming:[],closed:[],excluded:[],merged:0};
   const seen=new Map();
   for(const n of notices.flatMap(units)){
-    const item={...n,...classify(n,now)};
+    const item={...applicationRecord(n),...classify(n,now)};
     const key=[n.org,n.title.replace(/\s/g,'').replace(/실시$/,''),n.room,item.bucket==='rolling'?n.applyPeriod:'',item.deadline,item.endTime,item.bucket].join('|');
     if((item.deadline||item.bucket==='rolling'&&item.applyPeriod) && seen.has(key)){
       const original=seen.get(key);
@@ -169,4 +186,7 @@ export function arrange(notices,now=new Date()){
   for(const k of ['open','rolling','unknown','closed']) out[k].sort((a,b)=>order(a).localeCompare(order(b))*(k==='closed'?-1:1));
   out.upcoming.sort((a,b)=>(a.start+(a.startTime||'')).localeCompare(b.start+(b.startTime||'')));
   return out;
+}
+export function timedNotices(a){
+ return [...a.open,...a.rolling.filter(n=>n.deadline)].sort((a,b)=>order(a).localeCompare(order(b)));
 }

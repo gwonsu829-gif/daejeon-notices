@@ -1,4 +1,4 @@
-import {arrange, kstDate, parsePeriod,changes} from './deadline.mjs';
+import {timedNotices,arrange, kstDate, parsePeriod,changes} from './deadline.mjs';
 const $=s=>document.querySelector(s);
 function el(tag,cls,text){
  const n=document.createElement(tag);
@@ -50,13 +50,28 @@ addEventListener('scroll',()=>{toTop.hidden=scrollY<900},{passive:true});
 const topics=['대전 창업공간 입주 모집','마감이 가까운 공고부터','원문에서 마감일 확인','입주 공간은 3D 지도로'];
 const topic=$('#topic'),toggle=$('#pauseTopic'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let timer,paused=false,idx=0;
+const hero=$('#heroTitle'),headline=[['마감 전에,','빈자리를 먼저 찾아요'],['우리 팀에 맞는','공간을 찾아요'],['신청하기 전,','마감일을 확인해요']];
+let headIndex=0;
+function headlineFrame(index,animate=true){
+ const text=headline[index];
+ for(const [i,line] of [...hero.children].entries()){
+   line.getAnimations().forEach(a=>a.cancel());
+   line.textContent=text[i];
+   if(animate)line.animate([{transform:'translateY(9px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:530,delay:i*90,fill:'backwards',easing:'cubic-bezier(.2,.75,.2,1)'});
+ }
+}
+if(!motion.matches)headlineFrame(0);
 function rotateTopic(){
  clearTimeout(timer);
  toggle.hidden=motion.matches;
- if(motion.matches){idx=0;topic.textContent=topics[0]}
+ if(motion.matches){idx=0;topic.textContent=topics[0];headlineFrame(headIndex=0,false)}
  if(paused||motion.matches||document.hidden||document.documentElement.dataset.view!=='home'||document.querySelector('dialog[open]'))return;
  timer=setTimeout(()=>{
    if(document.querySelector('dialog[open]'))return;
+   if(idx%2===0){
+    const fade=hero.animate([{opacity:1},{opacity:0,transform:'translateY(-5px)'}],{duration:250,easing:'ease-in'});
+    fade.onfinish=()=>{if(!paused&&!motion.matches)headlineFrame(headIndex=(headIndex+1)%headline.length)};
+   }
    const old=topic.cloneNode(true);old.removeAttribute('id');old.className='leaving';
    topic.before(old);topic.textContent=topics[++idx%topics.length];
    old.animate([{opacity:1},{opacity:0,transform:'translateY(-6px)'}],{duration:270,fill:'both',easing:'ease-in'}).finished.then(()=>old.remove());
@@ -135,7 +150,7 @@ function calendar(a,day){
    grid.append(c);
  }
  const note=el('p','calNote');
- note.append(el('i','k0','오늘'),el('i','k7','7일 안'),el('i','kl','그 뒤'),el('span','','날짜를 누르면 그날 마감 공고만 보여요 · 상시 모집 '+a.rolling.length+'건은 마감일이 없어 달력에 없어요'));
+ note.append(el('i','k0','오늘'),el('i','k7','7일 안'),el('i','kl','그 뒤'),el('span','','날짜를 누르면 그날 마감 공고만 보여요 · 상시 모집 '+(a.rolling.filter(n=>!n.deadline).length)+'건은 종료일이 정해지지 않아 달력에서 제외했어요'));
  document.querySelector('#cal').dataset.full=calFull;document.querySelector('#cal').replaceChildren(head,grid,note);
 }
 const feed=$('#feed'), warn=el('div','warn'), bar=el('div','bar'), nav=el('nav'), search=el('input');
@@ -171,7 +186,7 @@ function inspect(n,lines){
  const fact=(k,v)=>{if(v){const d=el('div');d.append(el('dt','',k),el('dd','',v));facts.append(d)}};
  fact('접수 상태',badge(n)+(n.deadline?' · '+pretty(n.deadline)+' '+(n.endTime||'시각 미확인'):''));
  if(n.bucket==='rolling')fact('공실 여부','입주 가능 여부는 기관에 문의하세요.');
- fact('접수기간',n.applyPeriod);fact('게시기간',n.postPeriod);
+ fact('신청 기간',n.schedule||n.applyPeriod);if(n.scheduleNote)fact('확인 근거',n.scheduleNote);if(!n.schedule)fact('게시기간',n.postPeriod);
  fact('위치',(n.geo||[]).map(a=>a.address).join(' / '));
  body.append(facts);
  if(n.preview){body.append(el('h3','','원문 미리보기'),previewDoc(n),el('p','hint','원문 일부를 양식에 맞춰 옮겼어요. 메일·전화·담당자는 가렸어요. 정확한 내용은 기관 원문에서 확인하세요.'))}
@@ -210,11 +225,11 @@ function inspect(n,lines){
  panel.showModal();panel.scrollTop=0;close.focus();
 }
 function card(n){
- const hot=n.bucket==='open'&&n.dday===0,soon=n.bucket==='open'&&n.dday<=7;
+ const hot=['open','rolling'].includes(n.bucket)&&n.dday===0,soon=['open','rolling'].includes(n.bucket)&&n.dday<=7;
  const article=el('article',hot?'hot':soon?'soon':'');
  const date=el('div','date');
  date.append(el('b','pill',badge(n)));
- if(['open','upcoming','closed','unknown'].includes(n.bucket)&&n.deadline){
+ if(['open','upcoming','closed','unknown','rolling'].includes(n.bucket)&&n.deadline){
    const d=n.bucket==='upcoming'?n.start:n.deadline;
    const t=n.bucket==='upcoming'?n.startTime:n.endTime;
    date.append(el('strong','',hot&&t?t:pretty(d)),el('small','',hot?pretty(d):(d.slice(0,4)===lastDay.slice(0,4)?'':d.slice(0,4)+'년 · ')+(t?t+(n.bucket==='upcoming'?' 시작':' 마감'):'시각 미확인')));
@@ -231,8 +246,8 @@ function card(n){
  const at=query?n.title.toLowerCase().indexOf(query.trim().toLowerCase()):-1;
  if(at>=0&&query.trim()){const q=query.trim().length;open.append(n.title.slice(0,at),el('mark','',n.title.slice(at,at+q)),n.title.slice(at+q))}else open.textContent=n.title;title.append(open);
  const lines=el('div','evidence');
- if(n.applyPeriod) lines.append(el('p','',(n.extracted?'본문 모집기간 · ':'접수기간 · ')+n.applyPeriod));
- if(n.postPeriod) lines.append(el('p','','게시기간 · '+n.postPeriod));
+ if(n.applyPeriod&&!n.schedule) lines.append(el('p','',(n.extracted?'본문 모집기간 · ':'접수기간 · ')+n.applyPeriod));
+ if(n.postPeriod&&!n.schedule) lines.append(el('p','','게시기간 · '+n.postPeriod));
  if(n.manual) lines.append(el('p','','기업마당에서 신청 마감 14시를 직접 확인해 보완했어요. 2027년 12월 31일은 입주 종료일입니다.'),link(n.proof,'기업마당 근거 확인','proof'));
  if(n.historical)lines.append(el('p','','보관한 게시판 본문에서 호실과 접수기간을 뽑았어요.'));
  if(n.verifiedOn)lines.append(el('p','','자동 수집이 막힌 기관이라 '+n.verifiedOn+'에 기관 원문을 직접 확인해 넣었어요.'));
@@ -243,6 +258,7 @@ function card(n){
  if(n.docs?.length) lines.append(el('p','briefQuote',n.docs.map(d=>d.matches?.[0]?.quote||d.status).join(' / ')));
  lines.append(el('small','','출처 · '+n.board));
  mid.append(org,title);
+ if(n.bucket==='rolling'&&(n.schedule||n.deadline))mid.append(el('p','schedule','신청 기간 · '+(n.schedule||n.applyPeriod)));
  const note=n.verifiedOn?'수집이 막힌 기관이라 원문을 직접 확인했어요':n.locationWarning?'출처마다 위치가 달라요 · 원문 확인':n.manual||n.id==='ks-179966'&&n.documentFixed?'이메일 접수 · 서구 거주 청년 대상':n.bucket==='open'&&!n.endTime?'마감 시각은 기관에 확인하세요':n.bucket==='unknown'?n.flags[0]:'';
  if(note)mid.append(el('p','hint',note));
  open.onclick=()=>inspect(n,lines);
@@ -289,6 +305,9 @@ function render(force=false){
  a.unknown=a.unknown.filter(n=>!old(n));
  const groups=['open','rolling','upcoming','unknown'];
  mapUpdate?.([...a.open,...a.rolling],data.fetchedAt);
+ const scheduled=timedNotices(a);
+ const overlapping=a.rolling.filter(n=>n.deadline).length;
+ a.open=scheduled;
  const k=day+(age>=86400000?'expired':'fresh')+JSON.stringify(Object.keys(names).map(key=>a[key]?.map(n=>[n.id,n.room,n.bucket])));
  if(!force&&lastKey===k){
    for(const tick of items.querySelectorAll('.countdown')){
@@ -305,7 +324,7 @@ function render(force=false){
  a.past=[...a.closed,...a.archive];
  const tabs=['all','open','rolling',...(a.upcoming.length||active==='upcoming'?['upcoming']:[]),'past'];
  if(a.unknown.length)tabs.splice(-1,0,'unknown');
- const groupCount=groups.reduce((v,t)=>v+a[t].length,0);
+ const groupCount=groups.reduce((v,t)=>v+a[t].length,0)-overlapping;
  stats(a);
  calendar(a,day);
  select.replaceChildren(...tabs.map(t=>new Option((t==='all'?'전체':names[t])+' '+(t==='all'?groupCount:a[t].length)+'건',t,false,active===t)));
@@ -320,22 +339,24 @@ function render(force=false){
  }));
  nav.scrollLeft=left;
  const compact=s=>s.replace(/\s/g,'').toLowerCase();
- const matches=n=>compact([n.org,n.title,n.room,...(mapUpdate?.locations(n.id)||[]).map(v=>v.address)].join(' ')).includes(compact(query));
+ const matches=n=>compact([n.org,n.title,n.room,...(mapUpdate?.locations(n.id)||[]).map(v=>v.dong+' '+v.address)].join(' ')).includes(compact(query));
  const inDay=n=>!pickDay||n.deadline===pickDay;
+ const unique=(t,n)=>t!=='rolling'||!n.deadline||active==='rolling';
  const calList=document.documentElement.dataset.view==='cal'&&!pickDay;
- let sections=active==='star'?[...groups,'closed'].map(t=>[t,a[t].filter(n=>stars.has(keyOf(n))&&matches(n))]):(active==='all'?groups:active==='past'?['closed','archive']:[active]).map(t=>[t,a[t].filter(n=>matches(n)&&inDay(n))]);
+ let sections=active==='star'?[...groups,'closed'].map(t=>[t,a[t].filter(n=>unique(t,n)&&stars.has(keyOf(n))&&matches(n))]):(active==='all'?groups:active==='past'?['closed','archive']:[active]).map(t=>[t,a[t].filter(n=>unique(t,n)&&matches(n)&&inDay(n))]);
  if(calList)sections=sections.filter(([t])=>t==='open');
  const count=sections.reduce((v,[,arr])=>v+arr.length,0);
  summary.replaceChildren(el('b','',(pickDay&&active==='all'?pretty(pickDay)+' 마감 공고':calList?'다가오는 마감':active==='all'?'모집 공고':names[active])+' '+count+'건'),el('span','','한국 시간 기준'));
+ if(overlapping&&active==='all'&&!pickDay&&!query&&!calList)summary.lastChild.textContent='상시·기한 중복 '+overlapping+'건은 한 번만 집계';
  if(pickDay&&active==='all'){const clear=el('button','clearDay','날짜 선택 해제 ×');clear.onclick=()=>{pickDay='';render(true)};summary.append(clear)}
  items.replaceChildren();
  let leftToShow=size;
  for(const [t,rows] of sections){
    if(!rows.length||!leftToShow)continue;
-   const caption={open:'마감이 가까운 순',rolling:'상시 모집 · 공실이 생기면 접수',unknown:'접수기간 확인 필요',upcoming:'접수 예정',closed:'최근 마감',archive:'게시 기간이 지난 글 · 접수일 미확인'}[t];
+   const caption={open:'마감이 가까운 순',rolling:active==='rolling'?'상시 모집 · 접수 조건 확인':'종료일이 정해지지 않은 상시 모집',unknown:'접수기간 확인 필요',upcoming:'접수 예정',closed:'최근 마감',archive:'게시 기간이 지난 글 · 접수일 미확인'}[t];
    const head=el('h2','sectionTitle',caption);head.append(el('span','',rows.length));items.append(head);
    for(const n of rows.slice(0,leftToShow)){
-     const c=card({...n,bucket:t});
+     const c=card(n);
      c.style.setProperty('--i',Math.min(size-leftToShow,8));
      items.append(c);
      leftToShow--;

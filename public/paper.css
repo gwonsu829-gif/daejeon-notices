@@ -144,3 +144,10 @@ html[data-view=cal] #cal .day.picked{background:#125638;color:white;box-shadow:i
 .demo #result .closed{color:#96412c;background:#ffefe6}
 .demo #result>strong{display:block;margin-top:14px}
 @media(min-width:1180px){body.demo{padding-left:0}.demo .wrap{width:min(94%,860px)}}
+#heroTitle>span{display:block;white-space:nowrap}
+#heroTitle>span:last-child{color:#105238}
+#atlas .pin small{display:block;font-size:11px;line-height:1.2;color:#d2f8dc;margin-bottom:2px}
+#atlas .pin.cityPin{padding:5px 8px;line-height:1.15;min-height:42px}
+#atlas .mapView:has(#wide[aria-pressed=true]){min-height:556px}
+#feed .schedule{font-size:14px;line-height:1.55;color:#135435;margin:7px 0 3px;font-weight:650;word-break:keep-all;font-variant-numeric:tabular-nums}
+@media(max-width:680px){#feed .schedule{font-size:13px}#atlas .pin.cityPin{padding-inline:6px}}

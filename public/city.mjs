@@ -41,15 +41,15 @@ export function createAtlas(read){
    for(const pin of sorted){
     const v=sites[+pin.dataset.i],x=cx+v.x*s,y=cy+v.y*s;
     const half=pin.offsetWidth/2,tries=[];
-    for(let py=82;py<h-42;py+=42){
+    for(let py=82;py<h-42;py+=48){
      for(let px=half+4;px<w-half-2;px+=5){
-      if(used.some(([u,v,b])=>Math.abs(u-px)<half+b+5&&Math.abs(v-py)<40))continue;
+      if(used.some(([u,v,b])=>Math.abs(u-px)<half+b+5&&Math.abs(v-py)<47))continue;
       if(sites.some(o=>Math.abs(cx+o.x*s-px)<half+6&&Math.abs(cy+o.y*s-py)<23))continue;
       tries.push([px,py,Math.hypot(px-x,py-y)]);
      }
     }
     tries.sort((a,b)=>a[2]-b[2]);
-    const [px,py]=tries[0]||[w/2,80+used.length*40];
+    const [px,py]=tries[0]||[w/2,80+used.length*48];
     used.push([px,py,half]);
     pin.style.left=px+'px';pin.style.top=py+'px';
     ctx.strokeStyle='#143849aa';ctx.lineWidth=1.2;
@@ -144,11 +144,12 @@ export function createAtlas(read){
     $('near').disabled=$('wide').disabled=true;$('controls').hidden=true;canvas.width=1;add('h2','표시할 건물이 없어요');add('p','최근 수집한 자료에서 위치와 모집 기간이 확인된 공고만 표시합니다.');$('scale').textContent='목록에서 원문 확인';return;
   }
   $('near').disabled=$('wide').disabled=false;const n=site.n;
-  add('b',n.bucket==='rolling'?'상시 모집 · 잔여 공간 문의':(n.dday===0?'오늘 ':n.deadline.slice(5).replace('-','.')+' ')+(n.endTime?n.endTime+' 마감':'마감 · 시각 확인 필요'));
-  add('h2',site.name);add('p',site.address);add('p',site.room);
+  add('b',n.bucket==='rolling'&&!n.deadline?'상시 모집 · 잔여 공간 문의':(n.dday===0?'오늘 ':n.deadline.slice(5).replace('-','.')+' ')+(n.endTime?n.endTime+' 마감':'마감 · 시각 확인 필요'));
+  add('h2',site.name);add('p',(site.dong?site.dong+' · ':'')+site.address);if(n.bucket==='rolling'&&(n.schedule||n.deadline))add('p',n.schedule||'상시 접수 · '+n.applyPeriod);add('p',site.room);
   for(const other of site.related||[]){const b=document.createElement('button');b.textContent='연관 공고 · '+(other.room||other.title);b.onclick=()=>read(other);$('place').append(b)}
   for(const v of wide?sites:[site]){
     const b=document.createElement('button');b.className=wide?'pin cityPin':'pin';b.textContent=wide?(['장영실관','다산관','혁신타운','안녕센터','한남대 HUB','서구 창업센터'][v.key]||v.name.replace('미건테크노월드 ','미건 ').replace('청년창업임대공장','창업공장').slice(0,10)):v.name;b.setAttribute('aria-label',v.name+' '+(wide?'위치 보기':'공고 열기'));
+    if(v.dong){const area=document.createElement('small');area.textContent=v.dong;b.prepend(area);b.setAttribute('aria-label',v.dong+' '+b.getAttribute('aria-label'))}
     b.dataset.i=sites.indexOf(v);b.setAttribute('aria-current',String(v===site));
     b.onclick=()=>wide?show(+b.dataset.i):$('read').click();
     $('pins').append(b);
