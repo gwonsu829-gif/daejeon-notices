@@ -519,3 +519,18 @@ html[data-view=cal] #feed .summary span{display:none}
 /* 브랜드 로고: 둥근 글꼴 */
 .brand{font-family:Jua,Pretendard,sans-serif!important;font-weight:400!important;font-size:22px;letter-spacing:0!important}
 .brand img{width:32px;height:32px}
+
+/* 원문 미리보기: 공고문 양식 */
+.previewDoc{border:1px solid #dfe6e2;border-top:4px solid var(--green,#00B14F);border-radius:14px;background:#fff;max-height:460px;overflow:auto;font-size:14px;line-height:1.7;color:#25322a;box-shadow:0 10px 24px -18px #0d1a1255}
+.previewDoc header{padding:18px 20px 16px;text-align:center;border-bottom:1px solid #dfe6e2;display:grid;gap:4px}
+.previewDoc header small{color:#00843B;font-weight:700;font-size:12px}
+.previewDoc header strong{font-size:16px;line-height:1.45;letter-spacing:-.02em;text-wrap:balance}
+.previewDoc header span{font-size:12px;color:#7a877f}
+.previewDoc>p{margin:0;padding:14px 20px}
+.previewDoc dl{margin:0}
+.previewDoc dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);border-top:1px solid #edf1ef}
+.previewDoc dl>div:first-child{border-top:0}
+.previewDoc header+dl,.previewDoc p+dl{border-top:1px solid #dfe6e2}
+.previewDoc dt{background:#f4f7f5;padding:11px 12px;font-weight:700;font-size:13px;color:#3d4a43;word-break:keep-all}
+.previewDoc dd{margin:0;padding:11px 14px;overflow-wrap:anywhere}
+.previewDoc ul{margin:0;padding-left:16px}.previewDoc li+li{margin-top:4px}

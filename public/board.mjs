@@ -143,7 +143,7 @@ function inspect(n,lines){
  fact('접수기간',n.applyPeriod);fact('게시기간',n.postPeriod);
  fact('위치',(n.geo||[]).map(a=>a.address).join(' / '));
  body.append(facts);
- if(n.preview){body.append(el('h3','','원문 미리보기'),el('div','previewText',n.preview),el('p','hint','원문 일부를 옮겼어요. 메일·전화·담당자는 가렸어요.'))}
+ if(n.preview){body.append(el('h3','','원문 미리보기'),previewDoc(n),el('p','hint','원문 일부를 양식에 맞춰 옮겼어요. 메일·전화·담당자는 가렸어요. 정확한 내용은 기관 원문에서 확인하세요.'))}
  if(n.docs?.length){
    body.append(el('h3','','첨부 공고문'));
    for(const d of n.docs){
@@ -409,3 +409,30 @@ async function start(){
  }
 }
 start();
+
+
+// 원문 미리보기: 옮겨 온 글을 공고문 양식(항목 | 내용)으로 다시 짠다. 글자는 바꾸지 않고 자리만 옮긴다.
+// ponytail: 항목 기호(□○ㅇ 등)로만 나눈다. 기호 없는 글은 문단 그대로 둔다.
+function previewDoc(n){
+ const tidy=s=>s.replace(/&times;/g,'×').replace(/&#8228;/g,'·').replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\s+([,.:])/g,'$1').replace(/\s*([·․])\s*/g,'·').replace(/\s{2,}/g,' ').trim();
+ const text=n.preview.replace(/^기타사항\s*/,'').replace(/\s*<div\s*$/,'').replace(/\s*첨부파일[\s\S]*$/,'').replace(/\s첨부 붙임[\s\S]*$/,'').replace(/\[가림\]\s*수\s*처/g,'\n접수처').replace(/\s*([□○■◆▶])\s/g,'\n$1 ');
+ const doc=el('div','previewDoc'),hd=el('header');
+ hd.append(el('small','',n.org||n.board),el('strong','',n.title));if(n.postPeriod)hd.append(el('span','','게시 '+n.postPeriod));
+ doc.append(hd);
+ const dl=el('dl');
+ for(const part of text.split(/\n(?=[□○■◆▶ㅇ]\s)/).map(s=>s.trim()).filter(Boolean)){
+  const body=part.replace(/^[□○■◆▶ㅇ]\s*/,'');
+  let m=part===body?null:body.match(/^\((.{1,14}?)\)\s*()([\s\S]*)$/)||body.match(/^(.+?)(\s*:\s+|\s+-\s+|\n|\s*\[가림\]|$)([\s\S]*)$/);
+  if(m&&tidy(m[1]).length>16)m=body.match(/^(\S{2,8})(\s+)([\s\S]*)$/);
+  if(!m){for(const p of part.split('\n'))if(tidy(p))doc.append(el('p','',tidy(p)));continue}
+  let label=tidy(m[1]);if(/^(\S\s)+\S$/.test(label))label=label.replace(/\s/g,'');
+  if(/문의/.test(label)&&!/접수/.test(label))continue;
+  const rest=m[3],cut=/^\s*1\.\s/.test(rest)?/\n|\s(?=\d{1,2}\.\s\D)/:/-/.test(m[2])||/^\s*-\s/.test(rest)?/\n|\s-\s/:/\n/;
+  const items=rest.split(cut).map(tidy).map(x=>x.replace(/^[-:]\s*/,'')).filter(x=>x&&!/^(\d+\.\s*)?문\s*의\s*:/.test(x));
+  const row=el('div'),dd=el('dd');
+  if(items.length>1){const ul=el('ul');for(const x of items)ul.append(el('li','',x.replace(/^\d{1,2}\.\s*/,'')));dd.append(ul)}else dd.textContent=items[0]||'원문 확인';
+  row.append(el('dt','',label),dd);dl.append(row);
+ }
+ if(dl.children.length)doc.append(dl);
+ return doc;
+}

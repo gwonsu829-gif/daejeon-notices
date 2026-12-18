@@ -221,3 +221,10 @@ test('원문 미리보기는 제목 뒤 본문만 남기고 메일·전화·담�
   assert.ok(!/홍길동|4567|abc@/.test(p));
   assert.ok(p.includes('[전화 가림]') && p.includes('[메일 가림]') && p.includes('\n□ 모집기간 2026. 12. 1 ~') && p.includes('\n1. 신청'));
 });
+
+test('모든 로봇 묶음이 없으면 검색엔진에게 막은 경로도 읽지 않는다', () => {
+  const txt = 'User-agent: Yeti\nUser-agent: Googlebot\nAllow : /kor/\nDisallow: /bbs/\nDisallow: /prog/\n';
+  assert.equal(isAllowed(txt, '/prog/saeolGosi/GOSI/kor/sub04_02_01/list.do'), false);
+  assert.equal(isAllowed(txt, '/kor/index.do'), true);
+  assert.equal(isAllowed('User-agent: *\nAllow: /\nUser-agent: Yeti\nDisallow: /prog/\n', '/prog/x'), true);
+});
